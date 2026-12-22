@@ -1076,7 +1076,7 @@
   // Šta pratilac nikad ne sme da pokrije.
   var BUDDY_AVOID = 'h1, h2, h3, p, label, a, button, input, textarea, select, .contact__map, form, figcaption, ' +
     '.pain__services li, .about__list li, .contact__info li, .footer__contact span, ' +
-    '.nav, .mobile-menu, .hero__photo, .photo:not(.photo--fill), .contact__media, .ins, .icon';
+    '.nav, .mobile-menu, .photo:not(.photo--fill), .contact__media, .ins, .icon';
   // Kartice: njih zaobilazi cele, ne samo tekst u njima.
   var BUDDY_CARDS = '.group, .why__card, .review, .team__lead, .team__card, .faq__item.is-open';
   // Kod ovih elemenata se gleda samo tekst, ne cela kutija.
@@ -1273,6 +1273,22 @@
         if (el.matches(TEXT_ONLY) && !el.matches(BUDDY_CARDS)) textRects(el, area, out, dy);
         else out.push(r);
       });
+      // Hero: fotografija je pozadina. Prazan zid je slobodan, a natpis, polica i nameštaj nisu (mere su na slici 900 x 1599).
+      var heroPhoto = $('.hero__photo');
+      if (heroPhoto) {
+        var ph = heroPhoto.getBoundingClientRect();
+        var win = heroPhoto.parentNode.getBoundingClientRect();
+        var k = ph.width / 900;
+        [[345, 0, 900, 472], [450, 475, 815, 602], [300, 716, 395, 780], [100, 765, 900, 1599]].forEach(function (m) {
+          var part = {
+            left: Math.max(win.left, ph.left + m[0] * k),
+            top: Math.max(win.top, ph.top + m[1] * k),
+            right: Math.min(win.right, ph.left + m[2] * k),
+            bottom: Math.min(win.bottom, ph.top + m[3] * k)
+          };
+          if (part.right > part.left && part.bottom > part.top && intersects(part, area)) out.push(part);
+        });
+      }
       // Figura na fotografiji "Šta vas boli?": srednji deo slike, samo onaj koji se vidi.
       var zoom = $('.pain__zoom');
       var stage = $('.pain__stage');
@@ -1377,14 +1393,12 @@
       var out = [];
       // Iznad i ispod naslova: od leve ivice naslova, a na uskom ekranu ulevo koliko treba da stane i oblačić.
       var x0 = Math.max(EDGE, Math.min(box.left, document.documentElement.clientWidth - EDGE - wide));
-      // Hero: pored teksta ako do fotografije ima mesta, inače ispod dugmeta. Na telefonu uvek ispod dugmeta.
+      // Hero: na praznom zidu desno od naslova ako ima mesta, inače ispod dugmeta. Na telefonu uvek ispod dugmeta.
       var heroBox = el.closest('.hero') ? el.closest('.hero__content') : null;
       if (heroBox) {
         var texts = $$('h1, p', heroBox).map(lineRects).reduce(function (a, b) { return a.concat(b); }, []).reduce(union);
         if (!mobileMQ.matches) {
-          [(box.top + box.bottom - size) / 2, box.top, texts.bottom - size].forEach(function (y) {
-            out.push({ x: texts.right + gap, y: y, side: 'left' });
-          });
+          for (var y = (box.top + box.bottom - size) / 2; y + size <= texts.bottom; y += 3) out.push({ x: box.right + gap, y: y, side: 'left' });
         }
         out.push({ x: x0, y: $('[data-hero-btn]', heroBox).getBoundingClientRect().bottom + (mobileMQ.matches ? 10 : 16), side: 'left' });
       }
@@ -1429,13 +1443,15 @@
     // Uz naslov sekcije, sa porukom ako je sekcija ima.
     function anchorSpot(sec, ctx) {
       if (!sec.anchor) return null;
-      for (var i = 0; i < ctx.sizes.length; i++) {
-        var size = ctx.sizes[i];
+      // U hero delu na užem ekranu radije manji lik na praznom zidu nego veći preko ivice.
+      var sizes = sec.anchor.closest('.hero') && !mobileMQ.matches ? ctx.sizes.concat(SIZE_MOBILE) : ctx.sizes;
+      for (var i = 0; i < sizes.length; i++) {
+        var size = sizes[i];
         var list = sec.text ? anchorCandidates(sec.anchor, size, Math.max(size, ctx.bh), size + GAP + ctx.bw)
           : anchorCandidates(sec.anchor, size, size, size);
         for (var j = 0; j < list.length; j++) {
           var spot = list[j];
-          spot.size = ctx.sizes[i];
+          spot.size = size;
           spot.bubble = !!sec.text;
           spot.bw = ctx.bw;
           spot.bh = ctx.bh;

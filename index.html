@@ -252,8 +252,12 @@
 
   <main id="main">
 
-    <!-- 1. HERO. Tekst levo, cela fotografija čekaonice desno (na telefonu ispod teksta). Podloga je boja zida sa fotografije. -->
+    <!-- 1. HERO. Fotografija čekaonice je pozadina cele sekcije, levi zid se nastavlja u istoj boji i na njemu stoji tekst. Na telefonu je tekst gore, a fotografija od ivice do ivice ispod njega. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img class="hero__photo" src="images/hero-cekaonica-puna.webp" width="900" height="1599" alt="Čekaonica ordinacije IN-MEDICAL" fetchpriority="high" decoding="async" data-hero-photo>
+      </div>
+
       <div class="container hero__inner">
         <div class="hero__content">
           <h1 class="hero__title" id="hero-title">Fizijatar i fizikalna terapija<br> <em>u centru Inđije</em></h1>
@@ -267,7 +271,6 @@
             </a>
           </div>
         </div>
-        <img class="hero__photo" src="images/hero-cekaonica-puna.webp" width="900" height="1599" alt="Čekaonica ordinacije IN-MEDICAL" fetchpriority="high" decoding="async" data-hero-photo>
       </div>
     </section>
 
@@ -1148,4 +1151,3 @@
   <script src="script.js" defer></script>
 </body>
 </html>
-
