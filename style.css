@@ -384,15 +384,15 @@ p { max-width: 65ch; }
    1. HERO: fotografija čekaonice preko cele sekcije
    ========================================================= */
 
-/* Fotografija je uspravna, pa na širokom ekranu ne može da stane cela. Sekcija je zato visoka prema širini ekrana:
-   vide se natpis i sve stolice. Preko slike nema boje, sloja ni pretapanja. */
+/* Fotografija pokriva celu sekciju na svim ekranima. Preko nje nema boje, sloja ni pretapanja. Tekst stoji na praznom levom zidu. */
 .hero {
-  --hero-bg: #E4C4A0;   /* boja zida: podloga dok se slika učita, i iza teksta na telefonu */
+  --hero-bg: #E4C4A0;   /* boja zida, vidi se samo dok se slika učita */
   --nav-h: 76px;        /* visina menija zajedno sa razmakom iznad njega */
-  --y0: -9.1%;          /* koliko se slika podiže, prema svojoj širini */
+  --y0: calc(96px - 17.78vw); /* koliko se slika podiže: natpis na zidu je uvek 20px ispod menija */
   position: relative;
-  min-height: clamp(700px, 70vw, 1240px);
-  padding: max(var(--nav-h) + 24px, 22vw - 204px) 0 48px; /* tekst je na sredini praznog zida, iznad tamne lajsne */
+  min-height: clamp(620px, 84vh, 900px);
+  min-height: clamp(620px, 84svh, 900px);
+  padding: clamp(var(--nav-h) + 32px, 17vw - 137px, 230px) 0 32px; /* tekst je na praznom zidu, iznad tamne lajsne */
   overflow: hidden;
   background: var(--hero-bg);
 }
@@ -1681,19 +1681,19 @@ p { max-width: 65ch; }
   .hero__text { margin: 24px 0 20px; }
 }
 @media (max-width: 1280px) {
-  .hero { --y0: -3.1%; }
+  .hero { padding-top: calc(var(--nav-h) + 20px); }
 }
 @media (max-width: 1080px) {
-  .hero { --y0: -1.7%; padding-top: calc(var(--nav-h) + 18px); }
+  .hero { --y0: -1.7%; min-height: 700px; padding-top: calc(var(--nav-h) + 18px); }
 }
-/* Telefon i uspravan tablet: levi zid je preuzak za tekst, pa je tekst gore, a fotografija ispod njega */
+/* Uspravan tablet: natpis ostaje ceo, tekst je uži i sitniji da stane na levi zid */
 @media (max-width: 960px) {
-  .hero { --y0: -36.7%; --photo-h: min(177.6vw, 960px); min-height: 0; padding: calc(var(--nav-h) + 32px) 0 calc(var(--photo-h) + 96px); } /* u razmaku ispod dugmeta stoji pratilac */
-  .hero__media { top: auto; height: var(--photo-h); }
-  .hero__content { max-width: 560px; }
-}
-@media (max-width: 540px) {
-  .hero { --y0: 0; } /* cela fotografija, od plafona do poda */
+  .hero { --y0: -37.6%; min-height: clamp(620px, 92vh, 122vw); min-height: clamp(620px, 92svh, 122vw); padding-top: calc(var(--nav-h) + 16px); }
+  .hero__photo { width: 104%; }
+  .hero__content { max-width: 37vw; }
+  .hero__slogan { margin-top: 10px; font-size: 27px; white-space: nowrap; } /* jedan red i dok se font učitava, da tekst ispod ne skoči */
+  .hero__claim { margin-top: 12px; font-size: 17px; }
+  .hero__text { margin: 14px 0 18px; }
 }
 
 @media (max-width: 768px) {
@@ -1722,11 +1722,9 @@ p { max-width: 65ch; }
 
   /* Hero */
   .hero { --nav-h: 72px; }
-  .hero__content { max-width: none; }
+  .hero__inner { max-width: none; padding-inline: 24px; }
   .hero__title { font-size: 40px; line-height: 1.08; }
-  .hero__slogan { margin-top: 10px; font-size: 27px; white-space: nowrap; } /* jedan red i dok se font učitava, da slika ispod ne skoči */
-  .hero__claim { margin-top: 12px; font-size: 17px; }
-  .hero__text { margin: 14px 0 18px; }
+  .hero .btn { width: auto; }
 
   /* Šta vas boli */
   .pain__block {
@@ -1848,6 +1846,15 @@ p { max-width: 65ch; }
   /* Pratilac je manji na telefonu */
   .buddy { --size: 72px; }
   .buddy__bubble { font-size: 16px; }
+}
+
+/* Hero na telefonu: isečak iste fotografije sa praznim zidom, vazom i stolicama. Najmanje 450px širok, da ceo tekst stane na zid iznad lajsne */
+@media (max-width: 767px) {
+  .hero { --y0: min(-12px, -2.7vw); min-height: clamp(680px, 92vh, 860px); min-height: clamp(680px, 92svh, 860px); padding-top: calc(var(--nav-h) + 32px); }
+  .hero__photo { width: max(100%, 450px); }
+  .hero__inner { max-width: 340px; padding-inline: 16px; }
+  .hero__content { max-width: none; }
+  .hero .btn { width: 100%; }
 }
 
 @media (max-width: 640px) {

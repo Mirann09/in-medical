@@ -1275,7 +1275,8 @@
       });
       // Hero: fotografija je pozadina. Prazan zid je slobodan, a natpis, polica i nameštaj nisu (mere su na slici 900 x 1599).
       var heroPhoto = $('.hero__photo');
-      if (heroPhoto) {
+      // Na telefonu je lik uvek ispod dugmeta, ispred lajsne i stolica, pa se ne računa.
+      if (heroPhoto && window.innerWidth > 767) {
         var ph = heroPhoto.getBoundingClientRect();
         var win = heroPhoto.parentNode.getBoundingClientRect();
         var k = ph.width / 900;
@@ -1394,11 +1395,11 @@
       var out = [];
       // Iznad i ispod naslova: od leve ivice naslova, a na uskom ekranu ulevo koliko treba da stane i oblačić.
       var x0 = Math.max(EDGE, Math.min(box.left, document.documentElement.clientWidth - EDGE - wide));
-      // Hero: na praznom zidu desno od naslova ako ima mesta, inače ispod dugmeta. Na telefonu uvek ispod dugmeta.
+      // Hero: na praznom zidu desno od naslova ako ima mesta, inače ispod dugmeta. Na telefonu (do 767px) uvek ispod dugmeta.
       var heroBox = el.closest('.hero') ? el.closest('.hero__content') : null;
       if (heroBox) {
         var texts = $$('h1, p', heroBox).map(lineRects).reduce(function (a, b) { return a.concat(b); }, []).reduce(union);
-        if (!mobileMQ.matches) {
+        if (window.innerWidth > 767) {
           for (var y = (box.top + box.bottom - size) / 2; y + size <= texts.bottom; y += 3) out.push({ x: box.right + gap, y: y, side: 'left' });
         }
         out.push({ x: x0, y: $('[data-hero-btn]', heroBox).getBoundingClientRect().bottom + (mobileMQ.matches ? 10 : 16), side: 'left' });
