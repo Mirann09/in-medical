@@ -1279,12 +1279,13 @@
         var ph = heroPhoto.getBoundingClientRect();
         var win = heroPhoto.parentNode.getBoundingClientRect();
         var k = ph.width / 900;
+        var cut = ph.height < ph.width * 1.5 ? 320 : 0; // šira verzija slike počinje 320px niže
         [[345, 0, 900, 472], [450, 475, 815, 602], [300, 716, 395, 780], [100, 765, 900, 1599]].forEach(function (m) {
           var part = {
             left: Math.max(win.left, ph.left + m[0] * k),
-            top: Math.max(win.top, ph.top + m[1] * k),
+            top: Math.max(win.top, ph.top + (m[1] - cut) * k),
             right: Math.min(win.right, ph.left + m[2] * k),
-            bottom: Math.min(win.bottom, ph.top + m[3] * k)
+            bottom: Math.min(win.bottom, ph.top + (m[3] - cut) * k)
           };
           if (part.right > part.left && part.bottom > part.top && intersects(part, area)) out.push(part);
         });

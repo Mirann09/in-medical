@@ -20,7 +20,8 @@
   <!-- Glavna adresa sajta. Kad sajt dobije domen, ovde upisati novu adresu. -->
   <link rel="canonical" href="https://mirann09.github.io/in-medical/">
   <link rel="icon" href="images/kaducej.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="images/hero-cekaonica-puna.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-cekaonica-siroka.webp" type="image/webp" media="(min-width: 961px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-cekaonica-puna.webp" type="image/webp" media="(max-width: 960px)" fetchpriority="high">
 
   <script type="application/ld+json">
   {
@@ -252,10 +253,13 @@
 
   <main id="main">
 
-    <!-- 1. HERO. Fotografija čekaonice je pozadina cele sekcije, levi zid se nastavlja u istoj boji i na njemu stoji tekst. Na telefonu je tekst gore, a fotografija od ivice do ivice ispod njega. -->
+    <!-- 1. HERO. Fotografija čekaonice preko cele sekcije, bez sloja preko nje. Tekst stoji na praznom levom zidu. Na telefonu i uspravnom tabletu je tekst gore, a cela fotografija ispod njega. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__media">
-        <img class="hero__photo" src="images/hero-cekaonica-puna.webp" width="900" height="1599" alt="Čekaonica ordinacije IN-MEDICAL" fetchpriority="high" decoding="async" data-hero-photo>
+        <picture>
+          <source media="(min-width: 961px)" srcset="images/hero-cekaonica-siroka.webp" width="1920" height="1877">
+          <img class="hero__photo" src="images/hero-cekaonica-puna.webp" width="900" height="1599" alt="Čekaonica ordinacije IN-MEDICAL" fetchpriority="high" decoding="async" data-hero-photo>
+        </picture>
       </div>
 
       <div class="container hero__inner">

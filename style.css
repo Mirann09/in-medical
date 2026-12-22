@@ -381,38 +381,25 @@ p { max-width: 65ch; }
 }
 
 /* =========================================================
-   1. HERO: fotografija čekaonice je pozadina cele sekcije
+   1. HERO: fotografija čekaonice preko cele sekcije
    ========================================================= */
 
+/* Fotografija je uspravna, pa na širokom ekranu ne može da stane cela. Sekcija je zato visoka prema širini ekrana:
+   vide se natpis i sve stolice. Preko slike nema boje, sloja ni pretapanja. */
 .hero {
-  --hero-bg: #E4C4A0;   /* boja levog zida na fotografiji, važi samo ovde */
+  --hero-bg: #E4C4A0;   /* boja zida: podloga dok se slika učita, i iza teksta na telefonu */
   --nav-h: 76px;        /* visina menija zajedno sa razmakom iznad njega */
-  --y0: -40%;           /* koliko se fotografija podiže, prema svojoj širini: natpis na zidu ostaje ispod menija */
+  --y0: -9.1%;          /* koliko se slika podiže, prema svojoj širini */
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: clamp(620px, 84vh, 900px);
-  padding: calc(var(--nav-h) + 32px) 0 48px;
+  min-height: clamp(700px, 70vw, 1240px);
+  padding: max(var(--nav-h) + 24px, 22vw - 204px) 0 48px; /* tekst je na sredini praznog zida, iznad tamne lajsne */
   overflow: hidden;
   background: var(--hero-bg);
 }
-@supports (height: 100svh) {
-  .hero { min-height: clamp(620px, 84svh, 900px); }
-}
-/* Fotografija je u prirodnim bojama, bez sloja preko nje. Leva ivica se pretapa u zid iste boje,
-   pa pozadina ide od ivice do ivice, a tekst stoji na praznom zidu. */
-.hero__media {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 66%;
-  overflow: hidden;
-  --fade: transparent 0, rgba(0, 0, 0, 0.04) 4%, rgba(0, 0, 0, 0.16) 8%, rgba(0, 0, 0, 0.38) 12%, rgba(0, 0, 0, 0.64) 16%, rgba(0, 0, 0, 0.86) 20%, #000 25%;
-  -webkit-mask-image: linear-gradient(to right, var(--fade));
-  mask-image: linear-gradient(to right, var(--fade));
-}
+.hero__media { position: absolute; inset: 0; overflow: hidden; }
 .hero__photo { width: 100%; max-width: none; height: auto; margin-top: var(--y0); }
 .hero__inner { position: relative; z-index: 2; }
-.hero__content { max-width: min(560px, 44vw); }
+.hero__content { max-width: min(560px, 38vw); }
 
 .hero__title {
   font-size: clamp(38px, 5vw, 72px);
@@ -420,6 +407,7 @@ p { max-width: 65ch; }
   font-weight: 400;
   letter-spacing: -0.04em;
   max-width: 8em; /* tri reda, da naslov ostane na praznom zidu */
+  color: #0355C4; /* za nijansu tamnija od --accent, da se čita i na tamnijem delu zida */
   text-wrap: balance;
 }
 .hero__title em {
@@ -1612,10 +1600,6 @@ p { max-width: 65ch; }
   .nav__toggle { display: inline-block; }
 
   /* Hero */
-  .hero { --y0: -30%; min-height: 700px; }
-  .hero__slogan { margin-top: 14px; font-size: 30px; }
-  .hero__claim { margin-top: 16px; font-size: 19px; }
-  .hero__text { margin: 24px 0 20px; }
 
   /* Šta vas boli: naslov, dugmad, fotografija, pa tekst */
   .pain__block {
@@ -1690,10 +1674,26 @@ p { max-width: 65ch; }
   .footer__left { grid-column: 1 / -1; }
 }
 
-/* Uspravan tablet: fotografija je uža, da tekst ne pređe na stolice */
-@media (min-width: 769px) and (max-width: 900px) {
-  .hero { --y0: -14%; }
-  .hero__media { width: 56%; }
+/* Hero na manjim ekranima */
+@media (max-width: 1400px) {
+  .hero__slogan { margin-top: 14px; font-size: 30px; }
+  .hero__claim { margin-top: 16px; font-size: 19px; }
+  .hero__text { margin: 24px 0 20px; }
+}
+@media (max-width: 1280px) {
+  .hero { --y0: -3.1%; }
+}
+@media (max-width: 1080px) {
+  .hero { --y0: -1.7%; padding-top: calc(var(--nav-h) + 18px); }
+}
+/* Telefon i uspravan tablet: levi zid je preuzak za tekst, pa je tekst gore, a fotografija ispod njega */
+@media (max-width: 960px) {
+  .hero { --y0: -36.7%; --photo-h: min(177.6vw, 960px); min-height: 0; padding: calc(var(--nav-h) + 32px) 0 calc(var(--photo-h) + 96px); } /* u razmaku ispod dugmeta stoji pratilac */
+  .hero__media { top: auto; height: var(--photo-h); }
+  .hero__content { max-width: 560px; }
+}
+@media (max-width: 540px) {
+  .hero { --y0: 0; } /* cela fotografija, od plafona do poda */
 }
 
 @media (max-width: 768px) {
@@ -1721,15 +1721,7 @@ p { max-width: 65ch; }
   .nav { gap: 8px; padding: 5px 5px 5px 14px; }
 
   /* Hero */
-  .hero { --nav-h: 72px; --y0: -33%; --photo-h: min(118vw, 720px); display: block; min-height: 0; padding: calc(var(--nav-h) + 32px) 0 calc(var(--photo-h) + 96px); } /* u razmaku ispod dugmeta stoji pratilac */
-  .hero__media {
-    inset: auto 0 0;
-    width: auto;
-    height: var(--photo-h);
-    --fade: transparent 0, rgba(0, 0, 0, 0.16) 4%, rgba(0, 0, 0, 0.5) 8%, rgba(0, 0, 0, 0.84) 12%, #000 16%;
-    -webkit-mask-image: linear-gradient(to bottom, var(--fade));
-    mask-image: linear-gradient(to bottom, var(--fade));
-  }
+  .hero { --nav-h: 72px; }
   .hero__content { max-width: none; }
   .hero__title { font-size: 40px; line-height: 1.08; }
   .hero__slogan { margin-top: 10px; font-size: 27px; white-space: nowrap; } /* jedan red i dok se font učitava, da slika ispod ne skoči */
