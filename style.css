@@ -256,9 +256,7 @@ p { max-width: 65ch; }
   padding: 6px 6px 6px 18px;
   border-radius: 999px;
   border: 1px solid var(--card-line);
-  background: rgba(255, 255, 255, 0.94);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: #fff;
   color: var(--accent);
 }
 
@@ -354,9 +352,7 @@ p { max-width: 65ch; }
   padding: 8px;
   border-radius: 24px;
   border: 1px solid var(--card-line);
-  background: rgba(255, 255, 255, 0.98);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: #fff;
   color: var(--accent);
 }
 .mobile-menu[hidden] { display: none; }
@@ -385,46 +381,39 @@ p { max-width: 65ch; }
 }
 
 /* =========================================================
-   1. HERO: fotografija preko cele sekcije, tekst levo
+   1. HERO: tekst levo, cela fotografija desno, topla podloga
    ========================================================= */
 
 .hero {
-  position: relative;
+  --hero-bg: #E6C6A1;   /* boja zida sa fotografije, važi samo ovde */
+  --nav-h: 76px;        /* visina menija zajedno sa razmakom iznad njega */
+  --photo-h: min(100vh - var(--nav-h) - 48px, 760px);
   display: flex;
-  align-items: flex-end;
-  /* Niži od ekrana, da se vidi da ispod ima još */
-  min-height: clamp(600px, 82vh, 780px);
-  min-height: clamp(600px, 82svh, 780px);
-  overflow: hidden;
-  background: var(--tint-1);
+  align-items: center;
+  /* Meni stoji preko vrha hero dela: vidljivi deo ispod njega je visok koliko i ekran bez menija */
+  min-height: min(100vh, 1200px);
+  padding: calc(var(--nav-h) + 48px) 0 48px;
+  background: var(--hero-bg);
 }
-.hero__media {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  --pos: 50% 33%; /* natpis na zidu i stolice ostaju u kadru */
-  --lqip: url(images/lqip/hero-cekaonica.webp);
-}
-/* Levi deo slike je svetao zid (svetlina je u samoj slici), pa tekst stoji pravo na njoj. */
-.hero__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--pos);
+@supports (height: 100svh) {
+  .hero { --photo-h: min(100svh - var(--nav-h) - 48px, 760px); min-height: min(100svh, 1200px); }
 }
 .hero__inner {
-  position: relative;
-  z-index: 2;
   display: grid;
-  gap: 32px;
-  padding-top: 100px;
-  padding-bottom: 64px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
 }
-/* Tekst ostaje u levoj polovini, da desna strana fotografije bude slobodna */
-.hero__left,
-.hero__right { width: calc(50% - 48px); }
+.hero__content { max-width: 560px; }
+
+/* Fotografija je uvek cela. Širina se računa iz visine i proporcije 900 x 1599, pa je mesto zauzeto i pre učitavanja. */
+.hero__photo {
+  width: calc(var(--photo-h) * 900 / 1599);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 1599;
+  border-radius: 16px;
+}
 
 .hero__title {
   font-size: clamp(38px, 5vw, 72px);
@@ -434,8 +423,7 @@ p { max-width: 65ch; }
   max-width: none;
   text-wrap: balance;
 }
-.hero__title em,
-.hero__title .w-em {
+.hero__title em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -463,8 +451,11 @@ p { max-width: 65ch; }
 
 .hero__text {
   max-width: 36ch;
-  margin-bottom: 24px;
+  margin: 32px 0 24px;
   line-height: 1.4;
+}
+@media (hover: hover) {
+  .hero .btn:hover { background: var(--accent-mid); }
 }
 
 /* Podela na redove za ulaznu animaciju */
@@ -489,8 +480,7 @@ p { max-width: 65ch; }
   isolation: isolate;
   display: grid;
   grid-template-columns: 310px minmax(0, 1fr) minmax(0, 410px);
-  height: 85vh;
-  min-height: 640px;
+  height: clamp(640px, 85vh, 920px);
   border-radius: 32px;
   background: var(--tint-2);
   overflow: hidden;
@@ -749,36 +739,25 @@ p { max-width: 65ch; }
 .groups li { display: grid; }
 .group {
   position: relative;
-  padding: 32px;
+  padding: 31px;
+  border: 1px solid var(--accent-light);
   border-radius: var(--r-card);
-  background: var(--accent);
-  color: #fff;
+  background: var(--tint-2);
+  color: var(--text);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
-/* Bela ivica na prelazak mišem. Malo je uvučena, jer se na beloj strani uz samu ivicu ne bi videla. */
-.group::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1.5px solid #fff;
-  border-radius: calc(var(--r-card) - 6px);
-  opacity: 0;
-  pointer-events: none;
-}
 @media (hover: hover) {
   .group { transition: transform 250ms ease; }
-  .group::before { transition: opacity 250ms ease; }
   .group:hover { transform: translateY(-4px); }
-  .group:hover::before { opacity: 1; }
-  .group:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: 5px; } /* da ne treperi na donjoj ivici */
+  .group:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: 6px; } /* da ne treperi na donjoj ivici */
 }
 .group__arrow { position: absolute; top: 34px; right: 32px; }
 .group__arrow svg {
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: #fff;
+  stroke: var(--accent);
   stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -795,7 +774,6 @@ p { max-width: 65ch; }
 }
 .group__icon .icon { width: 28px; height: 28px; }
 .group__title {
-  color: inherit;
   font-size: 22px;
   line-height: 1.25;
   font-weight: 500;
@@ -876,7 +854,7 @@ p { max-width: 65ch; }
   grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
   gap: 64px;
 }
-.why__photo { align-self: start; aspect-ratio: 4 / 5; border-radius: var(--r-card); }
+.why__photo { min-height: 100%; border-radius: var(--r-card); } /* visoka koliko i kartice, da ispod nje ne ostane praznina */
 .why__photo { --pos: 50% 25%; } /* diplome na zidu ostaju u kadru */
 
 .why__content { display: flex; flex-direction: column; }
@@ -892,7 +870,6 @@ p { max-width: 65ch; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   padding: 28px;
   border: 1px solid var(--card-line);
   border-radius: var(--r-card);
@@ -905,24 +882,25 @@ p { max-width: 65ch; }
   width: 52px;
   height: 52px;
   margin-bottom: 20px;
+  flex: none;
   border-radius: 50%;
-  background: var(--accent-bright);
+  background: var(--tint-2);
 }
-.why__icon .icon { width: 26px; height: 26px; stroke: var(--text); }
+.why__icon .icon { width: 26px; height: 26px; stroke: var(--accent); }
 .why__name {
   font-size: 20px;
   line-height: 1.3;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .why__text {
-  max-width: 34ch;
-  min-height: 3em; /* dva reda, da ikonice u istom redu budu na istoj visini */
+  max-width: 40ch;
   margin-top: 8px;
   font-size: 16px;
   line-height: 1.5;
   color: var(--text);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* =========================================================
@@ -949,6 +927,7 @@ p { max-width: 65ch; }
 }
 /* Svi logoi su u istom okviru, 260 x 96 px */
 .ins img { width: 100%; max-width: 260px; height: 96px; object-fit: contain; }
+.insurance__note { max-width: 78ch; margin-top: 32px; text-wrap: pretty; }
 .ins__name { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; text-align: center; }
 
 /* =========================================================
@@ -1451,6 +1430,9 @@ p { max-width: 65ch; }
 .block__num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-bright); color: var(--text); font-weight: 600; }
 .block__steps h3 { padding-top: 6px; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.02em; }
 .block__steps p { margin-top: 6px; }
+.block__steps .block__line { align-self: center; margin: 0; } /* korak u jednoj rečenici, bez naslova */
+.block__line strong { font-weight: 600; }
+.page__note { max-width: none; padding: 12px 4px 0; font-size: 18px; }
 .block p.block__note { max-width: none; padding: 16px 18px; border-radius: 12px; background: var(--tint-1); }
 
 /* =========================================================
@@ -1540,7 +1522,7 @@ p { max-width: 65ch; }
   position: absolute;
   top: 0;
   width: max-content;
-  max-width: 220px;
+  max-width: min(260px, calc(100vw - 124px)); /* na uskom telefonu staje pored lika */
   padding: 12px 44px 12px 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -1568,7 +1550,7 @@ p { max-width: 65ch; }
 }
 .buddy--left .buddy__bubble::after { left: -6px; border-top: 0; border-right: 0; }
 .buddy--right .buddy__bubble::after { right: -6px; border-bottom: 0; border-left: 0; }
-.buddy__text { max-width: none; }
+.buddy__text { max-width: none; text-wrap: balance; }
 
 .buddy__close {
   position: absolute;
@@ -1599,13 +1581,11 @@ p { max-width: 65ch; }
    Početna stanja za animacije (samo kad su dozvoljene)
    ========================================================= */
 
-.anim [data-reveal],
-.anim [data-reveal-group] > *,
-.anim [data-hero-btn] { opacity: 0; }
-.anim .hero__title,
-.anim .hero__slogan,
-.anim .hero__claim,
-.anim .hero__text { visibility: hidden; }
+/* Sekcije su skrivene samo dok ih script.js ne preuzme (anim-on). Posle toga skriva samo ono što upravo ulazi u ekran. */
+.anim:not(.anim-on) [data-reveal],
+.anim:not(.anim-on) [data-reveal-group] > *,
+.anim .hero__content > *,
+.anim .hero__photo { opacity: 0; }
 
 /* =========================================================
    Responsive
@@ -1633,19 +1613,17 @@ p { max-width: 65ch; }
   .nav__toggle { display: inline-block; }
 
   /* Hero */
-  .hero__inner { gap: 24px; padding-bottom: 48px; }
-  .hero__left,
-  .hero__right { width: calc(50% - 32px); }
+  .hero { --photo-h: 560px; min-height: 0; }
+  .hero__inner { gap: 32px; }
   .hero__slogan { margin-top: 14px; font-size: 30px; }
   .hero__claim { margin-top: 16px; font-size: 19px; }
-  .hero__text { margin-bottom: 20px; }
+  .hero__text { margin: 24px 0 20px; }
 
   /* Šta vas boli: naslov, dugmad, fotografija, pa tekst */
   .pain__block {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     height: auto;
-    min-height: 0;
     padding: 40px 32px 32px;
   }
   .pain__head {
@@ -1684,9 +1662,6 @@ p { max-width: 65ch; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .is-wide { grid-column: auto; }
   .gallery .is-wide .gallery__item { aspect-ratio: 4 / 5; }
-  /* Prva slika preko cele širine, pa ostalih 14 popunjava dve kolone */
-  .gallery .is-wide:first-child { grid-column: 1 / -1; }
-  .gallery .is-wide:first-child .gallery__item { aspect-ratio: 16 / 10; }
   .shots__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lightbox__figure { padding-inline: 88px; }
 
@@ -1695,7 +1670,7 @@ p { max-width: 65ch; }
 
   /* Zašto mi: fotografija gore, kartice 2 x 2 ispod */
   .why__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .why__photo { aspect-ratio: 16 / 9; width: 100%; }
+  .why__photo { min-height: 0; aspect-ratio: 16 / 9; width: 100%; }
   .why__photo { --pos: 50% 30%; }
   .why__content .h2 { margin-bottom: 32px; }
 
@@ -1742,25 +1717,14 @@ p { max-width: 65ch; }
   .nav { gap: 8px; padding: 5px 5px 5px 14px; }
 
   /* Hero */
-  .hero { min-height: clamp(600px, 80vh, 700px); min-height: clamp(600px, 80svh, 700px); }
-  .hero__media { --pos: 50% 43%; --lqip: url(images/lqip/cekaonica.webp); }
-  .hero__img { filter: brightness(1.12); }
-  .hero__inner { gap: 14px; padding-top: 28px; padding-bottom: 32px; }
-  /* Tekst je na svetloj podlozi preko donjeg dela fotografije */
-  .hero__inner::before {
-    content: "";
-    position: absolute;
-    inset: 0 calc(50% - 50vw);
-    z-index: -1;
-    border-radius: 28px 28px 0 0;
-    background: var(--tint-1);
-  }
-  .hero__left,
-  .hero__right { width: 100%; }
+  .hero { --nav-h: 72px; padding: calc(var(--nav-h) + 32px) 0 48px; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 96px; } /* u razmaku ispod dugmeta stoji pratilac */
+  .hero__content { width: 100%; max-width: none; }
+  .hero__photo { width: 100%; max-width: 420px; }
   .hero__title { font-size: 40px; line-height: 1.08; }
-  .hero__slogan { margin-top: 10px; font-size: 27px; }
+  .hero__slogan { margin-top: 10px; font-size: 27px; white-space: nowrap; } /* jedan red i dok se font učitava, da slika ispod ne skoči */
   .hero__claim { margin-top: 12px; font-size: 17px; }
-  .hero__text { margin-bottom: 18px; }
+  .hero__text { margin: 14px 0 18px; }
 
   /* Šta vas boli */
   .pain__block {
@@ -1777,7 +1741,7 @@ p { max-width: 65ch; }
   /* Usluge */
   .services__title { margin-bottom: 36px; }
   .services__cta { margin-top: 28px; }
-  .groups { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .groups { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 16px; }
   .group { padding: 24px; }
   .group__arrow { top: 26px; right: 24px; }
   .group__icon { margin-bottom: 20px; }
@@ -1797,7 +1761,6 @@ p { max-width: 65ch; }
   .why__content .h2 { margin-bottom: 28px; }
   .why__cards { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
   .why__card { padding: 24px; }
-  .why__text { min-height: 0; }
 
   /* Tim */
   .team__head { gap: 10px; margin-bottom: 32px; }
@@ -1826,6 +1789,7 @@ p { max-width: 65ch; }
   .insurance__head .h2 { font-size: 31px; }
   .ins { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 32px; }
   .ins li { height: 140px; }
+  .insurance__note { margin-top: 24px; }
 
   /* Stranice usluga i galerija */
   .page { padding-top: 112px; }
@@ -1837,7 +1801,6 @@ p { max-width: 65ch; }
   .block__list { grid-template-columns: minmax(0, 1fr); }
   .page__head--wide { margin-bottom: 32px; }
   .gallery { grid-template-columns: minmax(0, 1fr); }
-  .gallery .is-wide:first-child .gallery__item { aspect-ratio: 1; }
   .shots__row { gap: 12px; }
   .shots__item { border-radius: 14px; }
   .lightbox__figure { padding: 72px 12px 92px; }
@@ -1891,7 +1854,6 @@ p { max-width: 65ch; }
   .site-header .brand__mark { width: 38px; height: 37px; }
 
   .contact__media { aspect-ratio: 1 / 1; }
-  .hero__media { --pos: 50% 0; --lqip: url(images/lqip/hero-cekaonica-mobilni.webp); }
 }
 
 /* =========================================================

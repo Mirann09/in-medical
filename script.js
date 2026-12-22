@@ -14,7 +14,6 @@
   var canAnimate = hasST && !reduceMotion;
   // Spora veza: skripta u <head> je posle 3 s već sve prikazala. Ono što posetilac vidi se tada više ne dira.
   var late = canAnimate && !root.classList.contains('anim');
-  function fresh(el) { return !late || el.getBoundingClientRect().top > window.innerHeight; }
 
   if (hasST) gsap.registerPlugin(ScrollTrigger);
   // Bez GSAP-a ili uz smanjeno kretanje: sve odmah vidljivo.
@@ -256,12 +255,12 @@
     var words = [];
     var frag = document.createDocumentFragment();
 
-    function addWords(text, cls) {
+    function addWords(text) {
       text.split(/(\s+)/).forEach(function (part) {
         if (!part) return;
         if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
         var s = document.createElement('span');
-        s.className = 'w' + (cls ? ' ' + cls : '');
+        s.className = 'w';
         s.textContent = part;
         frag.appendChild(s);
         words.push(s);
@@ -270,7 +269,6 @@
 
     Array.prototype.slice.call(el.childNodes).forEach(function (n) {
       if (n.nodeType === 3) addWords(n.textContent);
-      else if (n.nodeName === 'EM') addWords(n.textContent, 'w-em');
       else if (n.nodeName === 'BR') frag.appendChild(document.createElement('br'));
       else addWords(n.textContent);
     });
@@ -319,6 +317,10 @@
     });
   }
 
+  function clearDraw(svg) {
+    strokeParts(svg).forEach(function (p) { p.style.strokeDasharray = p.style.strokeDashoffset = ''; });
+  }
+
   function draw(svg, opts) {
     opts = opts || {};
     var parts = strokeParts(svg);
@@ -337,73 +339,89 @@
   }
 
   /* -------------------------------------------------------
-     4. Hero: slika se smiri, naslov i pasus red po red
+     4. Hero: tekst se pojavi deo po deo uz mali pomeraj, fotografija samo postane vidljiva
      ------------------------------------------------------- */
   if (canAnimate && !late && hero) {
-    var title = $('.hero__title');
-    var heroText = $('.hero__text');
-    var claim = $('.hero__claim');
-    var slogan = $('.hero__slogan');
+    var heroParts = $$('.hero__content > *', hero);
     waitFonts(1200).then(function () {
-      var t = splitLines(title);
-      var s = splitLines(slogan);
-      var c = splitLines(claim);
-      var p = splitLines(heroText);
-      gsap.set([title, slogan, claim, heroText], { visibility: 'visible' });
-
-      var tl = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        onComplete: function () { t.revert(); s.revert(); c.revert(); p.revert(); }
-      });
-      tl.fromTo('[data-hero-media]', { scale: 1.06 }, { scale: 1, duration: 1.2, ease: 'power2.out', clearProps: 'transform' }, 0)
-        .fromTo(t.lines, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.12 }, 0.2)
-        .fromTo(s.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9 }, 0.45)
-        .fromTo(c.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 0.55)
-        .fromTo(p.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 0.65)
-        .fromTo('[data-hero-btn]', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.8);
+      gsap.fromTo(heroParts, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, delay: 0.1 });
     });
+    var heroPhoto = $('[data-hero-photo]', hero);
+    var showPhoto = function () { gsap.fromTo(heroPhoto, { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' }); };
+    if (heroPhoto.complete) showPhoto();
+    else ['load', 'error'].forEach(function (ev) { heroPhoto.addEventListener(ev, showPhoto, { once: true }); });
   }
 
   /* -------------------------------------------------------
      5. Pojavljivanje sekcija pri skrolu
      ------------------------------------------------------- */
+  // Dok strana miruje ništa na njoj nije skriveno, ni ispod ekrana. Tek kad se skroluje, ono što je tik ispod
+  // ekrana se pripremi (hide) i pojavi čim uđe (play). Ako skrol stane pre toga, vrati se kako je bilo (show).
+  // Deo na koji se skoči odjednom (link, taster End) je odmah vidljiv, bez animacije.
   if (canAnimate) {
-    $$('[data-draw-icons]').filter(fresh).forEach(function (g) { $$('.icon', g).forEach(primeDraw); });
+    var waiting = [];
+    var LINE = 0.9;    // deo visine ekrana na kom se element pojavljuje
+    var AHEAD = 1.7;   // koliko ekrana unapred se priprema
+    var addReveal = function (el, o) { o.el = el; o.hidden = false; waiting.push(o); };
 
-    $$('[data-reveal]').filter(fresh).forEach(function (el) {
-      gsap.fromTo(el, { autoAlpha: 0, y: 24 }, {
-        autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    var checkReveals = function (rest) {
+      var vh = window.innerHeight;
+      var enter = [];
+      waiting = waiting.filter(function (o) {
+        var box = o.el.getBoundingClientRect();
+        if (!box.width && !box.height) return true;
+        if (box.top < vh * LINE || (rest && box.top < vh)) {
+          if (o.hidden) enter.push(o);
+          return false;
+        }
+        if (rest || box.top >= vh * AHEAD) {
+          if (o.hidden) { o.show(); o.hidden = false; }
+        } else if (!o.hidden) {
+          if (box.top < vh) return false; // već se vidi, ne dira se
+          o.hide();
+          o.hidden = true;
+        }
+        return true;
+      });
+      enter.forEach(function (o, i) { o.play(i); });
+    };
+
+    $$('[data-reveal]').forEach(function (el) {
+      addReveal(el, {
+        hide: function () { gsap.set(el, { opacity: 0, y: 24 }); },
+        show: function () { gsap.set(el, { clearProps: 'opacity,transform' }); },
+        play: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', clearProps: 'opacity,transform' }); }
       });
     });
 
-    $$('[data-reveal-group]').filter(fresh).forEach(function (group) {
+    $$('[data-reveal-group]').forEach(function (group) {
       // Naslov u grupi ima svoje pojavljivanje (data-lines).
       var items = Array.prototype.slice.call(group.children).filter(function (el) { return !el.hasAttribute('data-lines'); });
+      var icons = group.hasAttribute('data-draw-icons') ? $$('.icon', group) : [];
       var step = parseFloat(group.dataset.stagger) || 0.08;
-      gsap.fromTo(items, { autoAlpha: 0, y: 24 }, {
-        autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: step,
-        scrollTrigger: { trigger: group, start: 'top 85%', once: true },
-        onStart: function () {
-          if (!group.hasAttribute('data-draw-icons')) return;
-          $$('.icon', group).forEach(function (icon, i) { draw(icon, { duration: 1, delay: 0.15 + i * step }); });
-        },
-        onComplete: function () { gsap.set(items, { clearProps: 'transform' }); }
+      if (!items.length) return;
+      addReveal(group, {
+        hide: function () { gsap.set(items, { opacity: 0, y: 24 }); icons.forEach(primeDraw); },
+        show: function () { gsap.set(items, { clearProps: 'opacity,transform' }); icons.forEach(clearDraw); },
+        play: function () {
+          gsap.to(items, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: step, clearProps: 'opacity,transform' });
+          icons.forEach(function (icon, i) { draw(icon, { duration: 1, delay: 0.15 + i * step }); });
+        }
       });
     });
 
     // Naslovi sekcija: red po red odozdo. Naslov se deli tek kad uđe u ekran, po prelomu koji tada ima,
     // a posle animacije se vraća originalni tekst.
-    $$('[data-lines]').filter(fresh).forEach(function (el) {
-      gsap.set(el, { opacity: 0 });
-      ScrollTrigger.create({
-        trigger: el, start: 'top 85%', once: true,
-        onEnter: function () {
+    $$('[data-lines]').forEach(function (el) {
+      addReveal(el, {
+        hide: function () { gsap.set(el, { opacity: 0 }); },
+        show: function () { gsap.set(el, { clearProps: 'opacity' }); },
+        play: function () {
           waitFonts(1200).then(function () {
             var split = splitLines(el);
             split.lines.forEach(function (line) { line.textContent = line.textContent; }); // ceo red u jednom komadu
             el.classList.add('is-split');
-            gsap.set(el, { opacity: 1 });
+            gsap.set(el, { clearProps: 'opacity' });
             gsap.fromTo(split.lines, { yPercent: 100 }, {
               yPercent: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1,
               delay: el.closest('[data-reveal]') ? 0.2 : 0, // kad se pojavljuje i cela kartica oko naslova
@@ -414,34 +432,56 @@
       });
     });
 
-    // Velike fotografije: otkrivaju se odozgo nadole, slika se pri tom smiri.
-    var photos = $$('[data-photo-reveal]').filter(fresh);
-    var clip = function (el, bottom) {
-      el.style.clipPath = 'inset(0 0 ' + bottom + '% 0 round ' + getComputedStyle(el).borderTopLeftRadius + ')';
-    };
-    // Natpis ispod slike se pojavi zajedno sa njom, bez pomeranja.
-    var caption = function (el) { var c = el.nextElementSibling; return c && c.matches('figcaption') ? c : null; };
-    photos.forEach(function (el) {
-      clip(el, 100);
-      gsap.set($('.img-wrap', el), { scale: 1.08 });
-      if (caption(el)) gsap.set(caption(el), { opacity: 0 });
-    });
-    ScrollTrigger.batch(photos, {
-      start: 'top 85%', once: true,
-      onEnter: function (batch) {
-        batch.forEach(function (el, i) {
+    // Velike fotografije: otkrivaju se odozgo nadole, slika se pri tom smiri. Natpis ispod slike ide sa njom.
+    $$('[data-photo-reveal]').forEach(function (el) {
+      var next = el.nextElementSibling;
+      var caption = next && next.matches('figcaption') ? next : null;
+      var wrap = $('.img-wrap', el);
+      var clip = function (bottom) {
+        el.style.clipPath = 'inset(0 0 ' + bottom + '% 0 round ' + getComputedStyle(el).borderTopLeftRadius + ')';
+      };
+      addReveal(el, {
+        hide: function () {
+          clip(100);
+          gsap.set(wrap, { scale: 1.08 });
+          if (caption) gsap.set(caption, { opacity: 0 });
+        },
+        show: function () {
+          el.style.clipPath = '';
+          gsap.set(wrap, { clearProps: 'transform' });
+          if (caption) gsap.set(caption, { clearProps: 'opacity' });
+        },
+        play: function (i) {
           var hidden = { p: 100 };
-          var tl = gsap.timeline({ delay: i * 0.12, defaults: { duration: 0.9, ease: 'power3.out' } })
+          var tl = gsap.timeline({ delay: Math.min(i, 3) * 0.1, defaults: { duration: 0.8, ease: 'power3.out' } })
             .to(hidden, {
               p: 0,
-              onUpdate: function () { clip(el, hidden.p); },
+              onUpdate: function () { clip(hidden.p); },
               onComplete: function () { el.style.clipPath = ''; }
             }, 0)
-            .to($('.img-wrap', el), { scale: 1, clearProps: 'transform' }, 0);
-          if (caption(el)) tl.to(caption(el), { opacity: 1, duration: 0.6 }, 0.3);
-        });
-      }
+            .to(wrap, { scale: 1, clearProps: 'transform' }, 0);
+          if (caption) tl.to(caption, { opacity: 1, duration: 0.6, clearProps: 'opacity' }, 0.3);
+        }
+      });
     });
+
+    // Prvi ekran: animira se odmah, osim ako je posetilac već video sadržaj (spora veza).
+    if (!late) {
+      waiting.forEach(function (o) {
+        var top = o.el.getBoundingClientRect().top;
+        if (top >= 0 && top < window.innerHeight * LINE) { o.hide(); o.hidden = true; }
+      });
+    }
+    checkReveals(true);
+    root.classList.add('anim-on');
+
+    var restTimer = null;
+    var restSoon = function () {
+      clearTimeout(restTimer);
+      restTimer = setTimeout(function () { checkReveals(true); }, 200);
+    };
+    ScrollTrigger.create({ start: 0, end: 999999, onUpdate: function () { checkReveals(false); restSoon(); } });
+    window.addEventListener('resize', restSoon);
   }
 
   /* -------------------------------------------------------
@@ -1015,28 +1055,28 @@
      10. Pratilac: mala kičma koja putuje kroz sajt
      ------------------------------------------------------- */
 
-  // Rečenica za svaku sekciju i naslov uz koji pratilac staje. Redosled je i redosled ispravljanja:
+  // Naslov uz koji pratilac staje i rečenica u oblačiću. Prazan tekst: pratilac je tu, ali bez oblačića. Redosled je i redosled ispravljanja:
   // u herou je kičma pogurena, u footeru je potpuno prava.
   var BUDDY_LINES = [
     { sel: '.hero',       anchor: '#hero-title',     text: 'Zdravo. Boli vas nešto? Krenite sa mnom.' },
     { sel: '#tegobe',     anchor: '#pain-title',     text: 'Kliknite na mesto koje vas muči.' },
-    { sel: '#usluge',     anchor: '#services-title', text: 'Ovde je sve što radimo.' },
-    { sel: '#osiguranje', anchor: '#ins-title',      text: 'Proverite da li vaše osiguranje pokriva pregled.' },
-    { sel: '#zasto-mi',   anchor: '#why-title',      text: 'Evo zašto IN-MEDICAL.' },
-    { sel: '#o-nama',     anchor: '#about-title',    text: 'Ovde je sve počelo, pre više od 12 godina.' },
-    { sel: '#tim',        anchor: '#team-title',     text: 'Ovo je tim koji će vas lečiti.' },
-    // Deca: privremeno sakriveno. { sel: '#deca', anchor: '#kids-title', text: 'Pred prvi razred? Proverimo i leđa.' },
-    { sel: '#galerija',   anchor: '#gallery-title',  text: 'Pogledajte kako izgleda ordinacija.' },
-    { sel: '#recenzije',  anchor: '#reviews-title',  text: 'Ovo kažu pacijenti.' },
-    { sel: '#pitanja',    anchor: '#faq-title',      text: 'Imate pitanje? Verovatno je već ovde.' },
-    { sel: '#kontakt',    anchor: '#contact-title',  text: 'Pozovite nas. Broj je odmah tu.' },
-    { sel: '.footer',     anchor: '.footer__desc',   text: 'Vidite, već stojim pravije.' }
+    { sel: '#usluge',     anchor: '#services-title', text: '' },
+    { sel: '#osiguranje', anchor: '#ins-title',      text: 'Proverite da li vaše osiguranje pokriva pregled i fizikalnu terapiju.' },
+    { sel: '#zasto-mi',   anchor: '#why-title',      text: '' },
+    { sel: '#o-nama',     anchor: '#about-title',    text: '' },
+    { sel: '#tim',        anchor: '#team-title',     text: 'Upoznajte naš stručni tim lekara i fizioterapeuta' },
+    // Deca: privremeno sakriveno. { sel: '#deca', anchor: '#kids-title', text: '' },
+    { sel: '#galerija',   anchor: '#gallery-title',  text: 'Savremena oprema i prijatan prostor' },
+    { sel: '#recenzije',  anchor: '#reviews-title',  text: '' },
+    { sel: '#pitanja',    anchor: '#faq-title',      text: '' },
+    { sel: '#kontakt',    anchor: '#contact-title',  text: '' },
+    { sel: '.footer',     anchor: '.footer__desc',   text: '' }
   ];
 
   // Šta pratilac nikad ne sme da pokrije.
   var BUDDY_AVOID = 'h1, h2, h3, p, label, a, button, input, textarea, select, .contact__map, form, figcaption, ' +
     '.pain__services li, .about__list li, .contact__info li, .footer__contact span, ' +
-    '.nav, .mobile-menu, .photo:not(.photo--fill), .ins, .icon';
+    '.nav, .mobile-menu, .hero__photo, .photo:not(.photo--fill), .contact__media, .ins, .icon';
   // Kartice: njih zaobilazi cele, ne samo tekst u njima.
   var BUDDY_CARDS = '.group, .why__card, .review, .team__lead, .team__card, .faq__item.is-open';
   // Kod ovih elemenata se gleda samo tekst, ne cela kutija.
@@ -1247,22 +1287,6 @@
         };
         if (fig.right > fig.left && fig.bottom > fig.top && intersects(fig, area)) out.push(fig);
       }
-      // Natpis IN-MEDICAL na zidu čekaonice (hero): njegovo mesto na slici, u delovima širine i visine.
-      var wall = $('.hero__img');
-      if (wall && wall.naturalWidth) {
-        var w = wall.getBoundingClientRect();
-        var k = Math.max(w.width / wall.naturalWidth, w.height / wall.naturalHeight);
-        var iw = wall.naturalWidth * k;
-        var ih = wall.naturalHeight * k;
-        var pos = getComputedStyle(wall).objectPosition.split(' ').map(parseFloat);
-        var ix = w.left + (w.width - iw) * pos[0] / 100;
-        var iy = w.top + (w.height - ih) * pos[1] / 100;
-        var at = /mobilni/.test(wall.currentSrc) ? [0.4, 0.88, 0.14, 0.26]   // telefon
-          : /hero-/.test(wall.currentSrc) ? [0.685, 0.94, 0.19, 0.365]       // računar
-          : [0.5, 0.9, 0.29, 0.385];                                         // cela fotografija
-        var sign = { left: ix + iw * at[0], right: ix + iw * at[1], top: iy + ih * at[2], bottom: iy + ih * at[3] };
-        if (intersects(sign, area)) out.push(sign);
-      }
       return out;
     }
 
@@ -1333,7 +1357,8 @@
     }
 
     // Mesta uz naslov, po redu: desno od poslednjeg reda, desno od prvog, iznad naslova, levo od prvog reda, ispod.
-    function anchorCandidates(el, size) {
+    // tall: visina lika ili oblačića, šta je veće. wide: širina lika zajedno sa oblačićem.
+    function anchorCandidates(el, size, tall, wide) {
       var lines = lineRects(el);
       if (!lines.length) return [];
       // Naslov koji još ulazi odozdo: računa se mesto na kom će stati.
@@ -1350,6 +1375,19 @@
       }
       var gap = mobileMQ.matches ? 12 : 24;
       var out = [];
+      // Iznad i ispod naslova: od leve ivice naslova, a na uskom ekranu ulevo koliko treba da stane i oblačić.
+      var x0 = Math.max(EDGE, Math.min(box.left, document.documentElement.clientWidth - EDGE - wide));
+      // Hero: pored teksta ako do fotografije ima mesta, inače ispod dugmeta. Na telefonu uvek ispod dugmeta.
+      var heroBox = el.closest('.hero') ? el.closest('.hero__content') : null;
+      if (heroBox) {
+        var texts = $$('h1, p', heroBox).map(lineRects).reduce(function (a, b) { return a.concat(b); }, []).reduce(union);
+        if (!mobileMQ.matches) {
+          [(box.top + box.bottom - size) / 2, box.top, texts.bottom - size].forEach(function (y) {
+            out.push({ x: texts.right + gap, y: y, side: 'left' });
+          });
+        }
+        out.push({ x: x0, y: $('[data-hero-btn]', heroBox).getBoundingClientRect().bottom + (mobileMQ.matches ? 10 : 16), side: 'left' });
+      }
       function beside(l, after) {
         var right = hard ? Math.max(l.right, hard.right) : l.right;
         var left = hard ? Math.min(l.left, hard.left) : l.left;
@@ -1360,22 +1398,20 @@
       }
       beside(last, true);
       if (first !== last) beside(first, true);
-      var above = box.top - size - 12;
-      out.push({ x: box.left, y: above, side: 'left' });
+      var above = box.top - tall - 12;
+      out.push({ x: x0, y: above, side: 'left' });
       out.push({ x: (box.left + box.right - size) / 2, y: above, side: 'left' });
       out.push({ x: box.right - size, y: above, side: 'right' });
       var lead = el.nextElementSibling;
-      // Hero je niži od ekrana: desno od celog naslova i rečenice, da pratilac ostane na fotografiji.
-      if (el.closest('.hero') && !mobileMQ.matches) {
-        var wide = lead && lead.matches('p') ? lineRects(lead).reduce(union, box) : box;
-        [(box.top + box.bottom - size) / 2, box.top, wide.bottom - size].forEach(function (y) {
-          out.push({ x: wide.right + gap, y: y, side: 'left' });
-        });
-      }
       beside(first, false);
       // Ispod naslova i rečenice koja ide uz njega.
       var under = (lead && lead.matches('p') ? lead.getBoundingClientRect().bottom - dy : box.bottom) + 24;
-      [0, 32, 64].forEach(function (d) { out.push({ x: box.left, y: under + d, side: 'left' }); });
+      [0, 32, 64].forEach(function (d) { out.push({ x: x0, y: under + d, side: 'left' }); });
+      // U hero delu ostaje ceo na toploj podlozi, ne staje preko donje ivice.
+      if (heroBox) {
+        var floor = el.closest('.hero').getBoundingClientRect().bottom - 8;
+        out = out.filter(function (o) { return o.y + size <= floor; });
+      }
       return out;
     }
 
@@ -1390,15 +1426,17 @@
       };
     }
 
-    // Uz naslov sekcije, sa porukom.
+    // Uz naslov sekcije, sa porukom ako je sekcija ima.
     function anchorSpot(sec, ctx) {
       if (!sec.anchor) return null;
       for (var i = 0; i < ctx.sizes.length; i++) {
-        var list = anchorCandidates(sec.anchor, ctx.sizes[i]);
+        var size = ctx.sizes[i];
+        var list = sec.text ? anchorCandidates(sec.anchor, size, Math.max(size, ctx.bh), size + GAP + ctx.bw)
+          : anchorCandidates(sec.anchor, size, size, size);
         for (var j = 0; j < list.length; j++) {
           var spot = list[j];
           spot.size = ctx.sizes[i];
-          spot.bubble = true;
+          spot.bubble = !!sec.text;
           spot.bw = ctx.bw;
           spot.bh = ctx.bh;
           spot.anchored = true;
@@ -1421,15 +1459,16 @@
       }
       return null;
     }
-    function fallbackSpot(ctx) {
+    function fallbackSpot(sec, ctx) {
       for (var i = 0; i < ctx.sizes.length; i++) {
-        var spot = edgeSpot(ctx.sizes[i], true, ctx);
+        var spot = edgeSpot(ctx.sizes[i], !!sec.text, ctx);
         if (spot) return spot;
       }
       return edgeSpot(SIZE_MOBILE, false, ctx);
     }
 
     function bubbleFits() {
+      if (!sections[state.section].text) return false;
       var c = charEl.getBoundingClientRect();
       var bw = bubble.offsetWidth;
       var bh = bubble.offsetHeight;
@@ -1531,7 +1570,10 @@
       if (state.closed) return;
       if (mode === 'settle' && state.flying) return;
       var sec = sections[state.section];
-      if (textEl.textContent !== sec.text) textEl.textContent = sec.text;
+      if (textEl.textContent !== sec.text) {
+        if (!sec.text) setBubble(false); // da se prazan oblačić ne vidi ni na tren
+        textEl.textContent = sec.text;
+      }
       var stays = mode === 'settle' && state.on && inView() && stillFree();
       // Već stoji uz naslov i vidi se: ostaje tu.
       if (stays && state.anchored) return;
@@ -1539,7 +1581,7 @@
       var spot = anchorSpot(sec, ctx);
       // Stoji uz ivicu, a naslov još nema mesta: ostaje gde je.
       if (!spot && stays) return;
-      if (!spot) spot = fallbackSpot(ctx);
+      if (!spot) spot = fallbackSpot(sec, ctx);
       if (!spot) {
         hide();
         if (mode === 'enter') setPosture(state.section, false);
@@ -1552,6 +1594,7 @@
     function currentSection() {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (window.scrollY >= max - 2) return sections.length - 1;
+      if (window.scrollY < 40) return 0; // na vrhu strane uvek pozdrav, i kad se na visokom ekranu vidi sledeća sekcija
       var line = window.innerHeight * 0.75;
       var idx = 0;
       sections.forEach(function (s, i) {
@@ -1638,6 +1681,7 @@
       else if (reduceMotion) anim.goToAndStop(0, true);
       // Prvo se pojavi posle uvodne animacije heroa.
       setTimeout(function () {
+        state.section = currentSection(); // u međuvremenu je strana mogla da se pomeri
         place('enter');
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onResize);

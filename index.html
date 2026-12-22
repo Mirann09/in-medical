@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Demo: pretraživači ga ne prikazuju. Obrisati ovaj red kad sajt ide uživo. -->
   <meta name="robots" content="noindex">
   <title>IN-MEDICAL | Fizikalna medicina i rehabilitacija, Inđija</title>
-  <meta name="description" content="Prva i jedina privatna ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji. Pregledi fizijatra i reumatologa. Telefon 064 005 0887.">
+  <meta name="description" content="Privatna ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji. Pregledi fizijatra i reumatologa. Telefon 064 005 0887.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sr_RS">
   <meta property="og:site_name" content="IN-MEDICAL">
   <meta property="og:title" content="IN-MEDICAL | Fizikalna medicina i rehabilitacija, Inđija">
-  <meta property="og:description" content="Prva i jedina privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.">
+  <meta property="og:description" content="Privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.">
   <!-- Kad sajt dobije domen, ovde upisati punu adresu slike (https://...). -->
   <meta property="og:url" content="https://mirann09.github.io/in-medical/">
   <meta property="og:image" content="https://mirann09.github.io/in-medical/images/ordinacija-cekaonica-og.jpg">
@@ -21,12 +20,7 @@
   <!-- Glavna adresa sajta. Kad sajt dobije domen, ovde upisati novu adresu. -->
   <link rel="canonical" href="https://mirann09.github.io/in-medical/">
   <link rel="icon" href="images/kaducej.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="images/lqip/hero-cekaonica.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/lqip/cekaonica.webp" type="image/webp" media="(min-width: 641px) and (max-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/lqip/hero-cekaonica-mobilni.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/hero-cekaonica.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/cekaonica.webp" type="image/webp" media="(min-width: 641px) and (max-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/hero-cekaonica-mobilni.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-cekaonica-puna.webp" type="image/webp" fetchpriority="high">
 
   <script type="application/ld+json">
   {
@@ -52,8 +46,7 @@
   }
   </script>
 
-  <!-- Ista pitanja i odgovori kao u sekciji "Česta pitanja". Kad se menja jedno, menja se i drugo.
-       Pitanja koja čekaju TEKST OD DR. VESNE ovde nisu upisana, dodati ih kad odgovor stigne. -->
+  <!-- Ista pitanja i odgovori kao u sekciji "Česta pitanja", reč po reč. Kad se menja jedno, menja se i drugo. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,15 +57,39 @@
         "name": "Kada treba posetiti fizijatra?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Kod bolova u leđima, vratu i zglobovima, posle preloma, uganuća i operacija, kod sportskih povreda, deformiteta kičme i neuroloških stanja, na primer išijasa i oporavka posle moždanog udara."
+          "text": "Fizijatru se javite kada bolovi u kostima, zglobovima, mišićima ili kičmi traju duže, kada vam je pokretljivost ograničena ili kada se oporavljate posle povrede, preloma ili operacije. Fizijatar procenjuje stanje, određuje plan lečenja i preporučuje vežbe i fizikalne procedure."
         }
       },
       {
         "@type": "Question",
-        "name": "Šta poneti na prvi pregled?",
+        "name": "Da li mi je potreban uput?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Svu prethodnu medicinsku dokumentaciju i snimke (rendgen, magnetna rezonanca, ultrazvuk, EMNG nalaz, otpusne liste) i udobnu odeću koja omogućava lak pregled bolnog dela tela."
+          "text": "Ne, uput nije potreban. Ako imate privatno zdravstveno osiguranje, pozovite osiguravajuću kuću da doktorki pošalje uput na e-mail i ponesite karticu na pregled. Pri zakazivanju obavezno naglasite da dolazite preko osiguranja."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Šta da ponesem na prvi pregled?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ponesite svu dokumentaciju koju imate: snimke i nalaze (rendgen, magnetnu rezonancu, ultrazvuk, EMNG) i otpusne liste. Obucite udobnu odeću u kojoj se lako pokrećete."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Koliko traje prvi pregled?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Prvi pregled traje 30 do 45 minuta. Razgovaramo o tegobama, pregledamo držanje i obim pokreta, proveravamo mišićnu snagu i neurološke reflekse, a na kraju dobijate individualan plan lečenja."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Koliko traje ciklus fizikalne terapije?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Broj terapija određuje lekar posle pregleda, prema vašem stanju."
         }
       },
       {
@@ -80,15 +97,23 @@
         "name": "Koja je razlika između fizijatra i fizioterapeuta?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Fizijatar je lekar specijalista fizikalne medicine i rehabilitacije koji postavlja dijagnozu i određuje terapiju. Fizioterapeut sprovodi terapiju i vežbe sa pacijentom."
+          "text": "Fizijatar je lekar specijalista. On postavlja dijagnozu i određuje terapiju. Fizioterapeut sprovodi terapiju i vežbe prema planu koji je odredio lekar."
         }
       },
       {
         "@type": "Question",
-        "name": "Koliko će trajati oporavak i kada ću osetiti poboljšanje?",
+        "name": "Mogu li da dolazim na terapiju ako imam jake bolove?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Kod akutnih bolova, na primer ukočenost vrata ili krsta, poboljšanje često počinje posle 5 do 10 dana terapije. Kod hroničnih stanja, diskus hernije i oporavka posle operacija i preloma proces traje od nekoliko nedelja do nekoliko meseci, jer mišićima i tetivama treba vreme da povrate snagu i elastičnost."
+          "text": "Da. Terapija pomaže i da se akutni bol smiri. Odmah recite fizioterapeutu koliko vas boli, da primeni blage protivbolne tretmane. Ako vam putovanje ili sedenje pojačavaju bol, pozovite nas pre dolaska."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Koliko traje oporavak?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Akutni bol obično popušta za 5 do 10 dana. Hronične tegobe se leče nedeljama, a ponekad i mesecima. Tačno vreme zavisi od uzroka tegoba."
         }
       },
       {
@@ -96,23 +121,31 @@
         "name": "Smem li da vežbam ako me boli?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Blaga nelagodnost i osećaj zatezanja tokom vežbi su očekivani. Oštar, probadajući bol ili bol koji se širi niz nogu ili ruku znak je da vežbu treba odmah prekinuti i javiti se terapeutu, kako bi se pokret prilagodio."
+          "text": "Zavisi od uzroka i jačine bola. Vežbe vam određuje lekar ili fizioterapeut prema stanju, zato ih ne radite na svoju ruku. Ako vam bol pri vežbi naglo poraste, prekinite i javite se."
         }
       },
       {
         "@type": "Question",
-        "name": "Da li moram prvo da uradim magnetnu rezonancu?",
+        "name": "Da li moram da uradim magnetnu rezonancu pre pregleda?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ne morate. Klinički pregled i testovi pokreta su često dovoljni da se počne bezbedna terapija. Dodatna snimanja (rendgen, ultrazvuk, MR ili EMNG) traže se ako klinička slika nije jasna, ako postoje neurološki ispadi ili ako nema poboljšanja posle prvog ciklusa terapije."
+          "text": "Ne morate. Procenu radi lekar, a snimak se traži samo ako je potreban za dalju dijagnostiku. Ako ga već imate, ponesite ga."
         }
       },
       {
         "@type": "Question",
-        "name": "Šta smem, a šta ne smem kod kuće i na poslu?",
+        "name": "Šta smem kod kuće i na poslu?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Potpuno mirovanje u krevetu se danas retko savetuje duže od dan do dva, jer dodatno slabi mišiće. Preporučuju se lagane šetnje, redovne pauze pri sedenju na svakih 45 do 60 minuta, izbegavanje naglih rotacija i podizanja tereta iz savijenih leđa, kao i spavanje na dušeku srednje tvrdoće."
+          "text": "Izbegavajte dugo sedenje u istom položaju, pravite pauze i istežite se. Tačne savete dobijate posle pregleda, jer zavise od vaše tegobe."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Zašto mi se bol vratio posle nekoliko meseci?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Najčešće zato što ste prestali da vežbate, jer su se vratile navike koje su izazvale tegobu (dugo sedenje, loše držanje), ili zato što su mišići stomaka i leđa oslabili i ne podržavaju kičmu."
         }
       }
     ]
@@ -219,26 +252,14 @@
 
   <main id="main">
 
-    <!-- 1. HERO. Fotografija čekaonice je pozadina cele sekcije, tekst je levo na svetlom zidu (na telefonu dole, na svetloj podlozi). -->
+    <!-- 1. HERO. Tekst levo, cela fotografija čekaonice desno (na telefonu ispod teksta). Podloga je boja zida sa fotografije. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__media">
-        <span class="img-wrap">
-          <picture>
-            <source media="(max-width: 640px)" srcset="images/hero-cekaonica-mobilni.webp" width="1080" height="1904">
-            <source media="(max-width: 768px)" srcset="images/cekaonica.webp" width="1000" height="1777">
-            <img class="hero__img" data-hero-media src="images/hero-cekaonica.webp" width="1920" height="1180" alt="Čekaonica ordinacije IN-MEDICAL sa zlatnim natpisom na zidu i belim stolicama" fetchpriority="high">
-          </picture>
-        </span>
-      </div>
-
       <div class="container hero__inner">
-        <div class="hero__left">
+        <div class="hero__content">
           <h1 class="hero__title" id="hero-title">Fizijatar i fizikalna terapija<br> <em>u centru Inđije</em></h1>
           <p class="hero__slogan">Vaše zdravlje je naša briga</p>
           <p class="hero__claim">Prva i jedina privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.</p>
-        </div>
-        <div class="hero__right">
-          <p class="hero__text">Dušana Jerkovića 3, lokal 4.<br> Pozovite i zakažite pregled.</p>
+          <p class="hero__text">Dušana Jerkovića 3, lokal 4.</p>
           <div data-hero-btn>
             <a class="btn" href="tel:0640050887">
               <span class="btn__label">Pozovite</span>
@@ -246,6 +267,7 @@
             </a>
           </div>
         </div>
+        <img class="hero__photo" src="images/hero-cekaonica-puna.webp" width="900" height="1599" alt="Čekaonica ordinacije IN-MEDICAL" fetchpriority="high" decoding="async" data-hero-photo>
       </div>
     </section>
 
@@ -332,8 +354,8 @@
                 <li>Mezoterapija bola</li>
               </ul>
             </div>
-            <a class="btn pain__btn" href="tel:0640050887">
-              <span class="btn__label">Pozovite i zakažite</span>
+            <a class="btn pain__btn" href="#kontakt">
+              <span class="btn__label">Zakažite pregled</span>
               <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
             </a>
           </div>
@@ -384,7 +406,7 @@
             <a class="group" href="usluge/fizikalna-terapija.html" data-group>
               <span class="group__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12H6L8.5 5.5L13 18.5L15.5 12H21.5"/></svg></span>
               <h3 class="group__title">Fizikalna terapija</h3>
-              <p class="group__text">Elektroterapija, magnetoterapija, ultrazvuk, laseroterapija, termoterapija, Bioptron i Compex.</p>
+              <p class="group__text">Elektroterapija (TENS, interferentne struje, elektrostimulacija i druge), magnetoterapija, ultrazvuk, laseroterapija, termoterapija, Bioptron i Compex.</p>
               <span class="group__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
             </a>
           </li>
@@ -435,9 +457,8 @@
     <!-- 4. OSIGURANJE: šest logoa, 3 x 2. Logoi: images/osiguranje/. Ako logo fali, ispisuje se naziv. -->
     <section class="section insurance" id="osiguranje" aria-labelledby="ins-title">
       <div class="container">
-        <div class="insurance__head" data-reveal-group>
+        <div class="insurance__head">
           <h2 class="h2" id="ins-title" data-lines>Kako bismo vam naše usluge učinili pristupačnijim, potpisali smo ugovore o direktnom plaćanju sa sledećim osiguravajućim kućama</h2>
-          <p class="lead">Pozovite nas da proverite vaše osiguranje.</p>
         </div>
 
         <ul class="ins" role="list">
@@ -448,6 +469,8 @@
           <li><img src="images/osiguranje/generali.webp" width="236" height="192" loading="lazy" decoding="async" alt="Generali osiguranje" data-name="Generali osiguranje"></li>
           <li><img src="images/osiguranje/milenijum.webp" width="370" height="192" loading="lazy" decoding="async" alt="Milenijum osiguranje" data-name="Milenijum osiguranje"></li>
         </ul>
+
+        <p class="insurance__note" data-reveal>Uput vam nije potreban. Ako imate privatno zdravstveno osiguranje, pozovite osiguravajuću kuću da doktorki pošalje uput na e-mail, a na pregled ponesite karticu. Prilikom zakazivanja recite da dolazite preko osiguranja.</p>
       </div>
     </section>
 
@@ -461,29 +484,8 @@
         </div>
 
         <div class="why__content">
-          <h2 class="h2" id="why-title" data-lines>Zašto IN-MEDICAL</h2>
+          <h2 class="h2" id="why-title" data-lines>Zašto izabrati IN-MEDICAL?</h2>
           <ul class="why__cards" role="list" data-reveal-group data-draw-icons data-stagger="0.12">
-            <li class="why__card" data-why>
-              <span class="why__icon" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M12 3L19.5 5.75V11.5C19.5 16 16.5 19.5 12 21C7.5 19.5 4.5 16 4.5 11.5V5.75Z"/>
-                  <path d="M12 8.5V15.5M8.5 12H15.5"/>
-                </svg>
-              </span>
-              <h3 class="why__name">Prva i jedina u Inđiji</h3>
-              <p class="why__text">Prva i jedina privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.</p>
-            </li>
-            <li class="why__card" data-why>
-              <span class="why__icon" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="4" y="5" width="16" height="15.5" rx="2"/>
-                  <path d="M4 9.75H20M8.5 3V7M15.5 3V7"/>
-                  <path d="M9 15L11.25 17.25L15.25 13"/>
-                </svg>
-              </span>
-              <h3 class="why__name">Više od 12 godina</h3>
-              <p class="why__text">Ordinacija radi više od 12 godina.</p>
-            </li>
             <li class="why__card" data-why>
               <span class="why__icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -493,19 +495,39 @@
                   <circle cx="20" cy="11" r="2"/>
                 </svg>
               </span>
-              <h3 class="why__name">Fizijatar i reumatolog</h3>
-              <p class="why__text">Pregledi kod specijaliste fizikalne medicine i reumatologa na jednom mestu.</p>
+              <h3 class="why__name">Sve na jednom mestu, od pregleda do oporavka.</h3>
+              <p class="why__text">Štedimo vaše vreme i energiju. Od prvog specijalističkog pregleda fizijatra i reumatologa, preko dijagnostike, do kompletnih fizikalnih terapija, celo lečenje obavlja se na jednom mestu.</p>
             </li>
             <li class="why__card" data-why>
               <span class="why__icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3.5" y="4" width="17" height="12" rx="2"/>
-                  <path d="M6.5 10.5H9.25L10.75 7.5L13 12.5L14.5 10.5H17.5"/>
-                  <path d="M12 16V20.5M8 20.5H16"/>
+                  <circle cx="12" cy="9" r="5.75"/>
+                  <path d="M9.5 9L11.25 10.75L14.5 7.5"/>
+                  <path d="M8.5 13.75L7 21L12 18.25L17 21L15.5 13.75"/>
                 </svg>
               </span>
-              <h3 class="why__name">Savremeni aparati</h3>
-              <p class="why__text">Terapije radimo na savremenim aparatima.</p>
+              <h3 class="why__name">Dugogodišnje iskustvo i tradicija.</h3>
+              <p class="why__text">Prva smo privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji i radimo više od 12 godina. Znanje i kliničko iskustvo su osnova svakog pregleda.</p>
+            </li>
+            <li class="why__card" data-why>
+              <span class="why__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="7.5" r="3.75"/>
+                  <path d="M4.75 20.5A7.25 7.25 0 0 1 19.25 20.5"/>
+                </svg>
+              </span>
+              <h3 class="why__name">Individualan pristup svakom pacijentu.</h3>
+              <p class="why__text">Plan rehabilitacije i kombinacija terapija (elektroterapija, laser, magnet, ultrazvuk) prilagođavaju se vašem stanju, godinama i tempu oporavka. Gledamo pacijenta u celini.</p>
+            </li>
+            <li class="why__card" data-why>
+              <span class="why__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21C12 21 19 14.5 19 9.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/>
+                  <path d="M12 6V9.75L14.25 11.25"/>
+                </svg>
+              </span>
+              <h3 class="why__name">Bez čekanja i u centru Inđije.</h3>
+              <p class="why__text">Nalazimo se u centru grada, na Dušana Jerkovića 3. Termine zakazujemo brzo, a terapiju radimo u mirnom i prijatnom prostoru.</p>
             </li>
           </ul>
         </div>
@@ -834,30 +856,29 @@
                 </button>
               </h3>
               <div class="faq__a" id="faq-a0" role="region" aria-labelledby="faq-b0">
-                <p>Kod bolova u leđima, vratu i zglobovima, posle preloma, uganuća i operacija, kod sportskih povreda, deformiteta kičme i neuroloških stanja, na primer išijasa i oporavka posle moždanog udara.</p>
+                <p>Fizijatru se javite kada bolovi u kostima, zglobovima, mišićima ili kičmi traju duže, kada vam je pokretljivost ograničena ili kada se oporavljate posle povrede, preloma ili operacije. Fizijatar procenjuje stanje, određuje plan lečenja i preporučuje vežbe i fizikalne procedure.</p>
               </div>
             </div>
             <div class="faq__item">
               <h3 class="faq__q">
                 <button class="faq__btn" type="button" id="faq-b1" aria-expanded="false" aria-controls="faq-a1">
-                  <span>Da li je potreban uput?</span>
+                  <span>Da li mi je potreban uput?</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </h3>
               <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-b1">
-                <p>Kod nas uput nije potreban.</p>
-                <p class="fali">TEKST OD DR VESNE</p>
+                <p>Ne, uput nije potreban. Ako imate privatno zdravstveno osiguranje, pozovite osiguravajuću kuću da doktorki pošalje uput na e-mail i ponesite karticu na pregled. Pri zakazivanju obavezno naglasite da dolazite preko osiguranja.</p>
               </div>
             </div>
             <div class="faq__item">
               <h3 class="faq__q">
                 <button class="faq__btn" type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-a2">
-                  <span>Šta poneti na prvi pregled?</span>
+                  <span>Šta da ponesem na prvi pregled?</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </h3>
               <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-b2">
-                <p>Svu prethodnu medicinsku dokumentaciju i snimke (rendgen, magnetna rezonanca, ultrazvuk, EMNG nalaz, otpusne liste) i udobnu odeću koja omogućava lak pregled bolnog dela tela.</p>
+                <p>Ponesite svu dokumentaciju koju imate: snimke i nalaze (rendgen, magnetnu rezonancu, ultrazvuk, EMNG) i otpusne liste. Obucite udobnu odeću u kojoj se lako pokrećete.</p>
               </div>
             </div>
             <div class="faq__item">
@@ -868,7 +889,7 @@
                 </button>
               </h3>
               <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-b3">
-                <p class="fali">TEKST OD DR VESNE</p>
+                <p>Prvi pregled traje 30 do 45 minuta. Razgovaramo o tegobama, pregledamo držanje i obim pokreta, proveravamo mišićnu snagu i neurološke reflekse, a na kraju dobijate individualan plan lečenja.</p>
               </div>
             </div>
             <div class="faq__item">
@@ -879,7 +900,7 @@
                 </button>
               </h3>
               <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-b4">
-                <p class="fali">TEKST OD DR VESNE</p>
+                <p>Broj terapija određuje lekar posle pregleda, prema vašem stanju.</p>
               </div>
             </div>
             <div class="faq__item">
@@ -890,7 +911,7 @@
                 </button>
               </h3>
               <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-b5">
-                <p>Fizijatar je lekar specijalista fizikalne medicine i rehabilitacije koji postavlja dijagnozu i određuje terapiju. Fizioterapeut sprovodi terapiju i vežbe sa pacijentom.</p>
+                <p>Fizijatar je lekar specijalista. On postavlja dijagnozu i određuje terapiju. Fizioterapeut sprovodi terapiju i vežbe prema planu koji je odredio lekar.</p>
               </div>
             </div>
             <div class="faq__item">
@@ -901,19 +922,18 @@
                 </button>
               </h3>
               <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-b6">
-                <p>Da.</p>
-                <p class="fali">TEKST OD DR VESNE</p>
+                <p>Da. Terapija pomaže i da se akutni bol smiri. Odmah recite fizioterapeutu koliko vas boli, da primeni blage protivbolne tretmane. Ako vam putovanje ili sedenje pojačavaju bol, pozovite nas pre dolaska.</p>
               </div>
             </div>
             <div class="faq__item">
               <h3 class="faq__q">
                 <button class="faq__btn" type="button" id="faq-b7" aria-expanded="false" aria-controls="faq-a7">
-                  <span>Koliko će trajati oporavak i kada ću osetiti poboljšanje?</span>
+                  <span>Koliko traje oporavak?</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </h3>
               <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-b7">
-                <p>Kod akutnih bolova, na primer ukočenost vrata ili krsta, poboljšanje često počinje posle 5 do 10 dana terapije. Kod hroničnih stanja, diskus hernije i oporavka posle operacija i preloma proces traje od nekoliko nedelja do nekoliko meseci, jer mišićima i tetivama treba vreme da povrate snagu i elastičnost.</p>
+                <p>Akutni bol obično popušta za 5 do 10 dana. Hronične tegobe se leče nedeljama, a ponekad i mesecima. Tačno vreme zavisi od uzroka tegoba.</p>
               </div>
             </div>
             <div class="faq__item">
@@ -924,51 +944,40 @@
                 </button>
               </h3>
               <div class="faq__a" id="faq-a8" role="region" aria-labelledby="faq-b8">
-                <p>Blaga nelagodnost i osećaj zatezanja tokom vežbi su očekivani. Oštar, probadajući bol ili bol koji se širi niz nogu ili ruku znak je da vežbu treba odmah prekinuti i javiti se terapeutu, kako bi se pokret prilagodio.</p>
+                <p>Zavisi od uzroka i jačine bola. Vežbe vam određuje lekar ili fizioterapeut prema stanju, zato ih ne radite na svoju ruku. Ako vam bol pri vežbi naglo poraste, prekinite i javite se.</p>
               </div>
             </div>
             <div class="faq__item">
               <h3 class="faq__q">
                 <button class="faq__btn" type="button" id="faq-b9" aria-expanded="false" aria-controls="faq-a9">
-                  <span>Da li moram prvo da uradim magnetnu rezonancu?</span>
+                  <span>Da li moram da uradim magnetnu rezonancu pre pregleda?</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </h3>
               <div class="faq__a" id="faq-a9" role="region" aria-labelledby="faq-b9">
-                <p>Ne morate. Klinički pregled i testovi pokreta su često dovoljni da se počne bezbedna terapija. Dodatna snimanja (rendgen, ultrazvuk, MR ili EMNG) traže se ako klinička slika nije jasna, ako postoje neurološki ispadi ili ako nema poboljšanja posle prvog ciklusa terapije.</p>
+                <p>Ne morate. Procenu radi lekar, a snimak se traži samo ako je potreban za dalju dijagnostiku. Ako ga već imate, ponesite ga.</p>
               </div>
             </div>
             <div class="faq__item">
               <h3 class="faq__q">
                 <button class="faq__btn" type="button" id="faq-b10" aria-expanded="false" aria-controls="faq-a10">
-                  <span>Smem li da pijem lekove protiv bolova dok se lečim?</span>
+                  <span>Šta smem kod kuće i na poslu?</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </h3>
               <div class="faq__a" id="faq-a10" role="region" aria-labelledby="faq-b10">
-                <p class="fali">TEKST OD DR VESNE</p>
+                <p>Izbegavajte dugo sedenje u istom položaju, pravite pauze i istežite se. Tačne savete dobijate posle pregleda, jer zavise od vaše tegobe.</p>
               </div>
             </div>
             <div class="faq__item">
               <h3 class="faq__q">
                 <button class="faq__btn" type="button" id="faq-b11" aria-expanded="false" aria-controls="faq-a11">
-                  <span>Šta smem, a šta ne smem kod kuće i na poslu?</span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
-                </button>
-              </h3>
-              <div class="faq__a" id="faq-a11" role="region" aria-labelledby="faq-b11">
-                <p>Potpuno mirovanje u krevetu se danas retko savetuje duže od dan do dva, jer dodatno slabi mišiće. Preporučuju se lagane šetnje, redovne pauze pri sedenju na svakih 45 do 60 minuta, izbegavanje naglih rotacija i podizanja tereta iz savijenih leđa, kao i spavanje na dušeku srednje tvrdoće.</p>
-              </div>
-            </div>
-            <div class="faq__item">
-              <h3 class="faq__q">
-                <button class="faq__btn" type="button" id="faq-b12" aria-expanded="false" aria-controls="faq-a12">
                   <span>Zašto mi se bol vratio posle nekoliko meseci?</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
                 </button>
               </h3>
-              <div class="faq__a" id="faq-a12" role="region" aria-labelledby="faq-b12">
-                <p class="fali">TEKST OD DR VESNE</p>
+              <div class="faq__a" id="faq-a11" role="region" aria-labelledby="faq-b11">
+                <p>Najčešće zato što ste prestali da vežbate, jer su se vratile navike koje su izazvale tegobu (dugo sedenje, loše držanje), ili zato što su mišići stomaka i leđa oslabili i ne podržavaju kičmu.</p>
               </div>
             </div>
           </div>
@@ -1032,7 +1041,7 @@
           </li>
           <li>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.25V12L15.25 14"/></svg>
-            <span>Radnim danima 08 do 19.<br> Subotom i nedeljom ne radimo.</span>
+            <span>Radno vreme: ponedeljak do petak, od 08 do 19 časova.</span>
           </li>
           <li>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 3.5H9L10.5 7.5L8.5 9A11 11 0 0 0 15 15.5L16.5 13.5L20.5 15V18.5A2 2 0 0 1 18.5 20.5A16 16 0 0 1 3.5 5.5A2 2 0 0 1 5.5 3.5Z"/></svg>
@@ -1109,6 +1118,7 @@
 
         <ul class="footer__contact" role="list">
           <li><span>Dušana Jerkovića 3, lokal 4, 22320 Inđija</span></li>
+          <li><span>Radno vreme: ponedeljak do petak, od 08 do 19 časova.</span></li>
           <li><a class="footer__phone" href="tel:0640050887">064 005 0887</a></li>
           <li><a href="mailto:inmedical14@gmail.com">inmedical14@gmail.com</a></li>
         </ul>
