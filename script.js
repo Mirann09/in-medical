@@ -128,19 +128,26 @@
   });
 
   /* -------------------------------------------------------
-     3. Navbar: svetlo stanje posle heroa, mobilni meni
+     3. Navbar: aktivna stavka prati skrol, mobilni meni
      ------------------------------------------------------- */
   var header = $('[data-header]');
   var hero = $('.hero');
   var toggle = $('.nav__toggle');
   var menu = $('#mobile-menu');
 
+  // Samo početna: stavka menija čija je sekcija na ekranu. Galerija vodi na svoju stranicu, pa ime sekcije stoji u data-section.
+  var menuLinks = hero ? $$('.nav__links a, .mobile-menu li a') : [];
+  var menuSections = hero ? $$('main > section[id]') : [];
+  function linkSection(a) { return a.dataset.section || a.hash.slice(1); }
+
   function updateOnScroll() {
-    if (header && hero) {
-      // Svetlo stanje čim hero izađe ispod navbara (uz mali razmak).
-      var navBottom = 16 + header.querySelector('.nav').offsetHeight + 24;
-      header.classList.toggle('is-light', hero.getBoundingClientRect().bottom <= navBottom);
-    }
+    if (!menuSections.length) return;
+    var line = window.innerHeight * 0.4;
+    var now = menuSections.filter(function (s) { return s.getBoundingClientRect().top <= line; }).pop();
+    menuLinks.forEach(function (a) {
+      if (now && linkSection(a) === now.id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
 
   var ticking = false;
@@ -336,20 +343,23 @@
     var title = $('.hero__title');
     var heroText = $('.hero__text');
     var claim = $('.hero__claim');
+    var slogan = $('.hero__slogan');
     waitFonts(1200).then(function () {
       var t = splitLines(title);
+      var s = splitLines(slogan);
       var c = splitLines(claim);
       var p = splitLines(heroText);
-      gsap.set([title, claim, heroText], { visibility: 'visible' });
+      gsap.set([title, slogan, claim, heroText], { visibility: 'visible' });
 
       var tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
-        onComplete: function () { t.revert(); c.revert(); p.revert(); }
+        onComplete: function () { t.revert(); s.revert(); c.revert(); p.revert(); }
       });
       tl.fromTo('[data-hero-media]', { scale: 1.06 }, { scale: 1, duration: 1.2, ease: 'power2.out', clearProps: 'transform' }, 0)
         .fromTo(t.lines, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.12 }, 0.2)
-        .fromTo(c.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 0.5)
-        .fromTo(p.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 0.6)
+        .fromTo(s.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9 }, 0.45)
+        .fromTo(c.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 0.55)
+        .fromTo(p.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 0.65)
         .fromTo('[data-hero-btn]', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.8);
     });
   }
@@ -1011,11 +1021,12 @@
     { sel: '.hero',       anchor: '#hero-title',     text: 'Zdravo. Boli vas nešto? Krenite sa mnom.' },
     { sel: '#tegobe',     anchor: '#pain-title',     text: 'Kliknite na mesto koje vas muči.' },
     { sel: '#usluge',     anchor: '#services-title', text: 'Ovde je sve što radimo.' },
-    { sel: '#o-nama',     anchor: '#about-title',    text: 'Ovde je sve počelo, pre više od 12 godina.' },
-    { sel: '#zasto-mi',   anchor: '#why-title',      text: 'Evo zašto IN-MEDICAL.' },
     { sel: '#osiguranje', anchor: '#ins-title',      text: 'Proverite da li vaše osiguranje pokriva pregled.' },
-    { sel: '#tim',        anchor: '#team-title',     text: 'Ovo su ljudi koji će vas pregledati.' },
+    { sel: '#zasto-mi',   anchor: '#why-title',      text: 'Evo zašto IN-MEDICAL.' },
+    { sel: '#o-nama',     anchor: '#about-title',    text: 'Ovde je sve počelo, pre više od 12 godina.' },
+    { sel: '#tim',        anchor: '#team-title',     text: 'Ovo je tim koji će vas lečiti.' },
     // Deca: privremeno sakriveno. { sel: '#deca', anchor: '#kids-title', text: 'Pred prvi razred? Proverimo i leđa.' },
+    { sel: '#galerija',   anchor: '#gallery-title',  text: 'Pogledajte kako izgleda ordinacija.' },
     { sel: '#recenzije',  anchor: '#reviews-title',  text: 'Ovo kažu pacijenti.' },
     { sel: '#pitanja',    anchor: '#faq-title',      text: 'Imate pitanje? Verovatno je već ovde.' },
     { sel: '#kontakt',    anchor: '#contact-title',  text: 'Pozovite nas. Broj je odmah tu.' },
@@ -1445,19 +1456,6 @@
 
     /* --- Prikaz --- */
 
-    // Da li je lik iznad tamne sekcije (hero, tamni blok, kontakt, footer).
-    var darkEls = $$('[data-dark]');
-    function updateTone() {
-      var c = charEl.getBoundingClientRect();
-      var px = c.left + c.width / 2;
-      var py = c.top + c.height * 0.6;
-      var dark = darkEls.some(function (el) {
-        var r = el.getBoundingClientRect();
-        return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
-      });
-      buddy.classList.toggle('is-dark', dark);
-    }
-
     // Poruka stoji dok je pratilac u sekciji; skloni se samo dok leti ili kad za nju nema mesta.
     function setBubble(on) {
       state.bubble = on;
@@ -1502,7 +1500,6 @@
 
       var arrive = function () {
         state.flying = false;
-        updateTone();
         setBubble(spot.bubble || (state.hover && bubbleFits()));
         scheduleRecheck();
       };
@@ -1514,7 +1511,7 @@
         state.flying = true;
         gsap.to(buddy, {
           x: x, y: y, duration: nudge ? 0.45 : 1, ease: nudge ? 'power2.out' : 'power2.inOut', overwrite: true,
-          onUpdate: updateTone, onComplete: arrive
+          onComplete: arrive
         });
       } else {
         if (hasGSAP) {

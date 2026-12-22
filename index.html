@@ -180,15 +180,16 @@
           <li><a href="#usluge">Usluge</a></li>
           <li><a href="#o-nama">O nama</a></li>
           <li><a href="#tim">Tim</a></li>
-          <li><a href="galerija.html">Galerija</a></li>
+          <li><a href="galerija.html" data-section="galerija">Galerija</a></li>
           <!-- Deca: privremeno sakriveno <li><a href="#deca">Deca</a></li> -->
+          <li><a href="#recenzije">Recenzije</a></li>
           <li><a href="#pitanja">Pitanja</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
 
         <div class="nav__actions">
-          <a class="btn btn--nav" href="tel:0640050887">
-            <span class="btn__label">Pozovite</span>
+          <a class="btn btn--nav" href="#kontakt">
+            <span class="btn__label">Zakažite pregled</span>
             <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
           </a>
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otvori meni">
@@ -202,13 +203,14 @@
           <li><a href="#usluge">Usluge</a></li>
           <li><a href="#o-nama">O nama</a></li>
           <li><a href="#tim">Tim</a></li>
-          <li><a href="galerija.html">Galerija</a></li>
+          <li><a href="galerija.html" data-section="galerija">Galerija</a></li>
           <!-- Deca: privremeno sakriveno <li><a href="#deca">Deca</a></li> -->
+          <li><a href="#recenzije">Recenzije</a></li>
           <li><a href="#pitanja">Pitanja</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
-        <a class="btn mobile-menu__btn" href="tel:0640050887">
-          <span class="btn__label">Pozovite</span>
+        <a class="btn mobile-menu__btn" href="#kontakt">
+          <span class="btn__label">Zakažite pregled</span>
           <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
         </a>
       </div>
@@ -217,8 +219,8 @@
 
   <main id="main">
 
-    <!-- 1. HERO. Fotografija čekaonice je pozadina cele sekcije, tekst je levo (na telefonu dole). -->
-    <section class="hero" id="top" aria-labelledby="hero-title" data-dark>
+    <!-- 1. HERO. Fotografija čekaonice je pozadina cele sekcije, tekst je levo na svetlom zidu (na telefonu dole, na svetloj podlozi). -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__media">
         <span class="img-wrap">
           <picture>
@@ -228,11 +230,11 @@
           </picture>
         </span>
       </div>
-      <div class="hero__shade" aria-hidden="true"></div>
 
       <div class="container hero__inner">
         <div class="hero__left">
           <h1 class="hero__title" id="hero-title">Fizijatar i fizikalna terapija<br> <em>u centru Inđije</em></h1>
+          <p class="hero__slogan">Vaše zdravlje je naša briga</p>
           <p class="hero__claim">Prva i jedina privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.</p>
         </div>
         <div class="hero__right">
@@ -340,7 +342,7 @@
     </section>
 
     <!-- 3. USLUGE: devet kartica, 3 x 3. Svaka vodi na svoju stranicu u folderu usluge/. -->
-    <section class="section services" id="usluge" aria-labelledby="services-title">
+    <section class="section section--light services" id="usluge" aria-labelledby="services-title">
       <div class="container">
         <h2 class="h2 services__title" id="services-title" data-lines>Pregledi i terapije</h2>
 
@@ -430,8 +432,88 @@
       </div>
     </section>
 
-    <!-- 4. O NAMA: fotografije levo, tekst desno -->
-    <section class="section section--light about" id="o-nama" aria-labelledby="about-title">
+    <!-- 4. OSIGURANJE: šest logoa, 3 x 2. Logoi: images/osiguranje/. Ako logo fali, ispisuje se naziv. -->
+    <section class="section insurance" id="osiguranje" aria-labelledby="ins-title">
+      <div class="container">
+        <div class="insurance__head" data-reveal-group>
+          <h2 class="h2" id="ins-title" data-lines>Kako bismo vam naše usluge učinili pristupačnijim, potpisali smo ugovore o direktnom plaćanju sa sledećim osiguravajućim kućama</h2>
+          <p class="lead">Pozovite nas da proverite vaše osiguranje.</p>
+        </div>
+
+        <ul class="ins" role="list">
+          <li><img src="images/osiguranje/ddor.webp" width="167" height="192" loading="lazy" decoding="async" alt="DDOR osiguranje" data-name="DDOR osiguranje"></li>
+          <li><img src="images/osiguranje/triglav.webp" width="520" height="164" loading="lazy" decoding="async" alt="Triglav osiguranje" data-name="Triglav osiguranje"></li>
+          <li><img src="images/osiguranje/wiener.webp" width="321" height="192" loading="lazy" decoding="async" alt="Wiener Städtische osiguranje" data-name="Wiener Städtische osiguranje"></li>
+          <li><img src="images/osiguranje/globos.webp" width="520" height="158" loading="lazy" decoding="async" alt="Globos osiguranje" data-name="Globos osiguranje"></li>
+          <li><img src="images/osiguranje/generali.webp" width="236" height="192" loading="lazy" decoding="async" alt="Generali osiguranje" data-name="Generali osiguranje"></li>
+          <li><img src="images/osiguranje/milenijum.webp" width="370" height="192" loading="lazy" decoding="async" alt="Milenijum osiguranje" data-name="Milenijum osiguranje"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. ZAŠTO MI: fotografija levo, četiri kartice desno -->
+    <section class="section section--light why" id="zasto-mi" aria-labelledby="why-title">
+      <div class="container why__grid">
+        <div class="photo why__photo" data-photo-reveal>
+          <span class="img-wrap" style="--lqip: url(images/lqip/ordinacija-kabinet-diplome.webp)">
+            <img src="images/ordinacija-kabinet-diplome.webp" width="1000" height="1777" loading="lazy" decoding="async" alt="Soba za preglede sa ležajem, radnim stolom i diplomama na zidu">
+          </span>
+        </div>
+
+        <div class="why__content">
+          <h2 class="h2" id="why-title" data-lines>Zašto IN-MEDICAL</h2>
+          <ul class="why__cards" role="list" data-reveal-group data-draw-icons data-stagger="0.12">
+            <li class="why__card" data-why>
+              <span class="why__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 3L19.5 5.75V11.5C19.5 16 16.5 19.5 12 21C7.5 19.5 4.5 16 4.5 11.5V5.75Z"/>
+                  <path d="M12 8.5V15.5M8.5 12H15.5"/>
+                </svg>
+              </span>
+              <h3 class="why__name">Prva i jedina u Inđiji</h3>
+              <p class="why__text">Prva i jedina privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.</p>
+            </li>
+            <li class="why__card" data-why>
+              <span class="why__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="4" y="5" width="16" height="15.5" rx="2"/>
+                  <path d="M4 9.75H20M8.5 3V7M15.5 3V7"/>
+                  <path d="M9 15L11.25 17.25L15.25 13"/>
+                </svg>
+              </span>
+              <h3 class="why__name">Više od 12 godina</h3>
+              <p class="why__text">Ordinacija radi više od 12 godina.</p>
+            </li>
+            <li class="why__card" data-why>
+              <span class="why__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 3H7M13 3H15"/>
+                  <path d="M6 3V8A4 4 0 0 0 14 8V3"/>
+                  <path d="M10 12V15A5 5 0 0 0 20 15V13"/>
+                  <circle cx="20" cy="11" r="2"/>
+                </svg>
+              </span>
+              <h3 class="why__name">Fizijatar i reumatolog</h3>
+              <p class="why__text">Pregledi kod specijaliste fizikalne medicine i reumatologa na jednom mestu.</p>
+            </li>
+            <li class="why__card" data-why>
+              <span class="why__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3.5" y="4" width="17" height="12" rx="2"/>
+                  <path d="M6.5 10.5H9.25L10.75 7.5L13 12.5L14.5 10.5H17.5"/>
+                  <path d="M12 16V20.5M8 20.5H16"/>
+                </svg>
+              </span>
+              <h3 class="why__name">Savremeni aparati</h3>
+              <p class="why__text">Terapije radimo na savremenim aparatima.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. O NAMA: fotografije levo, tekst desno -->
+    <section class="section about" id="o-nama" aria-labelledby="about-title">
       <div class="container about__grid">
         <div class="about__photos">
           <div class="photo about__photo about__photo--big" data-photo-reveal>
@@ -514,90 +596,13 @@
       </div>
     </section>
 
-    <!-- 5. ZAŠTO MI: fotografija levo, četiri kartice desno -->
-    <section class="section why" id="zasto-mi" aria-labelledby="why-title">
-      <div class="container why__grid">
-        <div class="photo why__photo" data-photo-reveal>
-          <span class="img-wrap" style="--lqip: url(images/lqip/ordinacija-kabinet-diplome.webp)">
-            <img src="images/ordinacija-kabinet-diplome.webp" width="1000" height="1777" loading="lazy" decoding="async" alt="Soba za preglede sa ležajem, radnim stolom i diplomama na zidu">
-          </span>
-        </div>
-
-        <div class="why__content">
-          <h2 class="h2" id="why-title" data-lines>Zašto IN-MEDICAL</h2>
-          <ul class="why__cards" role="list" data-reveal-group data-draw-icons data-stagger="0.12">
-            <li class="why__card" data-why>
-              <span class="why__icon" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M12 3L19.5 5.75V11.5C19.5 16 16.5 19.5 12 21C7.5 19.5 4.5 16 4.5 11.5V5.75Z"/>
-                  <path d="M12 8.5V15.5M8.5 12H15.5"/>
-                </svg>
-              </span>
-              <h3 class="why__name">Prva i jedina u Inđiji</h3>
-              <p class="why__text">Prva i jedina privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.</p>
-            </li>
-            <li class="why__card" data-why>
-              <span class="why__icon" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="4" y="5" width="16" height="15.5" rx="2"/>
-                  <path d="M4 9.75H20M8.5 3V7M15.5 3V7"/>
-                  <path d="M9 15L11.25 17.25L15.25 13"/>
-                </svg>
-              </span>
-              <h3 class="why__name">Više od 12 godina</h3>
-              <p class="why__text">Ordinacija radi više od 12 godina.</p>
-            </li>
-            <li class="why__card" data-why>
-              <span class="why__icon" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M5 3H7M13 3H15"/>
-                  <path d="M6 3V8A4 4 0 0 0 14 8V3"/>
-                  <path d="M10 12V15A5 5 0 0 0 20 15V13"/>
-                  <circle cx="20" cy="11" r="2"/>
-                </svg>
-              </span>
-              <h3 class="why__name">Fizijatar i reumatolog</h3>
-              <p class="why__text">Pregledi kod specijaliste fizikalne medicine i reumatologa na jednom mestu.</p>
-            </li>
-            <li class="why__card" data-why>
-              <span class="why__icon" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3.5" y="4" width="17" height="12" rx="2"/>
-                  <path d="M6.5 10.5H9.25L10.75 7.5L13 12.5L14.5 10.5H17.5"/>
-                  <path d="M12 16V20.5M8 20.5H16"/>
-                </svg>
-              </span>
-              <h3 class="why__name">Savremeni aparati</h3>
-              <p class="why__text">Terapije radimo na savremenim aparatima.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. OSIGURANJE: šest logoa, 3 x 2. Logoi: images/osiguranje/. Ako logo fali, ispisuje se naziv. -->
-    <section class="insurance" id="osiguranje" aria-labelledby="ins-title">
-      <div class="container">
-        <div class="insurance__head" data-reveal-group>
-          <h2 class="h2" id="ins-title" data-lines>Kako bismo vam naše usluge učinili pristupačnijim, potpisali smo ugovore o direktnom plaćanju sa sledećim osiguravajućim kućama</h2>
-          <p class="lead">Pozovite nas da proverite vaše osiguranje.</p>
-        </div>
-
-        <ul class="ins" role="list">
-          <li><img src="images/osiguranje/ddor.webp" width="167" height="192" loading="lazy" decoding="async" alt="DDOR osiguranje" data-name="DDOR osiguranje"></li>
-          <li><img src="images/osiguranje/triglav.webp" width="520" height="164" loading="lazy" decoding="async" alt="Triglav osiguranje" data-name="Triglav osiguranje"></li>
-          <li><img src="images/osiguranje/wiener.webp" width="321" height="192" loading="lazy" decoding="async" alt="Wiener Städtische osiguranje" data-name="Wiener Städtische osiguranje"></li>
-          <li><img src="images/osiguranje/globos.webp" width="520" height="158" loading="lazy" decoding="async" alt="Globos osiguranje" data-name="Globos osiguranje"></li>
-          <li><img src="images/osiguranje/generali.webp" width="236" height="192" loading="lazy" decoding="async" alt="Generali osiguranje" data-name="Generali osiguranje"></li>
-          <li><img src="images/osiguranje/milenijum.webp" width="370" height="192" loading="lazy" decoding="async" alt="Milenijum osiguranje" data-name="Milenijum osiguranje"></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- 7. TIM. Fotografije: images/tim/ime-prezime.jpg, razmera 4:5. -->
     <section class="section section--light team" id="tim" aria-labelledby="team-title">
       <div class="container">
-        <h2 class="h2 team__title" id="team-title" data-lines>Tim koji vas leče</h2>
+        <div class="team__head" data-reveal-group>
+          <h2 class="h2" id="team-title" data-lines>Tim koji vas leči</h2>
+          <p class="lead">Ovo je tim koji će vas lečiti.</p>
+        </div>
 
         <div class="team__lead" data-reveal>
           <div class="photo team__photo">
@@ -621,7 +626,7 @@
             </div>
             <div class="team__panel">
               <h3 class="team__name">Prim. dr Vesna Eraković</h3>
-              <p class="team__role">Subspecijalista reumatolog</p>
+              <p class="team__role">Spec. opšte medicine<br> reumatolog</p>
             </div>
           </li>
           <li class="team__card">
@@ -704,7 +709,7 @@
           </div>
 
           <div data-reveal>
-            <a class="btn" href="tel:0640050887">
+            <a class="btn" href="#kontakt">
               <span class="btn__label">Zakažite pregled</span>
               <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
             </a>
@@ -714,8 +719,56 @@
     </section>
     Kraj sekcije Deca -->
 
-    <!-- 8. RECENZIJE: klizač. Prave Google recenzije, tekst se ne menja. -->
-    <section class="section reviews" id="recenzije" aria-labelledby="reviews-title">
+    <!-- 8. GALERIJA: kratak pregled. Sve slike su na stranici galerija.html. -->
+    <section class="section shots" id="galerija" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="shots__head">
+          <h2 class="h2" id="gallery-title" data-lines>Galerija</h2>
+          <div data-reveal>
+            <a class="btn" href="galerija.html">
+              <span class="btn__label">Pogledaj sve</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <ul class="shots__row" role="list" data-reveal-group>
+          <!-- GALERIJA: početak. Slike pravi scripts/build-usluge.js iz data/galerija.json ("pregled": true), ne menjati ih ovde. -->
+          <li>
+            <a class="photo shots__item" href="galerija.html">
+              <span class="img-wrap" style="--lqip: url(images/lqip/galerija-novakovic-m.webp); --pos: 50% 8%">
+                <img src="images/galerija-novakovic-m.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Ilustracija: dr Vesna Novaković sedi za radnim stolom u ordinaciji">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="photo shots__item" href="galerija.html">
+              <span class="img-wrap" style="--lqip: url(images/lqip/galerija-erakovic-m.webp)">
+                <img src="images/galerija-erakovic-m.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Prim. dr Vesna Eraković pokazuje pacijentkinji model kolena">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="photo shots__item" href="galerija.html">
+              <span class="img-wrap" style="--lqip: url(images/lqip/sala-2-m.webp)">
+                <img src="images/galerija/sala-2-m.webp" width="900" height="1599" loading="lazy" decoding="async" alt="Prostrana sala za terapije sa više ležajeva">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="photo shots__item" href="galerija.html">
+              <span class="img-wrap" style="--lqip: url(images/lqip/staklo-logo-m.webp)">
+                <img src="images/galerija/staklo-logo-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Mlečno staklo sa plavim znakom i natpisom IN-MEDICAL">
+              </span>
+            </a>
+          </li>
+          <!-- GALERIJA: kraj -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. RECENZIJE: klizač. Prave Google recenzije, tekst se ne menja. -->
+    <section class="section section--light reviews" id="recenzije" aria-labelledby="reviews-title">
       <div class="container">
         <div class="reviews__head">
           <h2 class="h2 reviews__title" id="reviews-title" data-lines>Šta pišu pacijenti na Google mapama</h2>
@@ -767,7 +820,7 @@
     </section>
 
     <!-- 10. ČESTA PITANJA. Isti tekst stoji i u glavi strane (FAQPage), pa se menja na oba mesta. -->
-    <section class="section section--light questions" id="pitanja" aria-labelledby="faq-title">
+    <section class="section questions" id="pitanja" aria-labelledby="faq-title">
       <div class="container questions__grid">
         <h2 class="h2 questions__title" id="faq-title" data-lines>Česta pitanja</h2>
 
@@ -923,15 +976,8 @@
       </div>
     </section>
 
-    <!-- SLOGAN: traka iznad kontakta -->
-    <div class="slogan" data-dark>
-      <div class="container">
-        <p data-reveal>Vaše zdravlje je naša briga</p>
-      </div>
-    </div>
-
     <!-- 11. KONTAKT -->
-    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+    <section class="section--light contact" id="kontakt" aria-labelledby="contact-title">
       <div class="contact__top">
         <div class="contact__media" data-photo-reveal>
           <div class="photo photo--fill">
@@ -939,7 +985,6 @@
               <img src="images/ordinacija-sala.webp" width="1000" height="1777" loading="lazy" decoding="async" alt="Sala za fizikalnu terapiju u ordinaciji IN-MEDICAL">
             </span>
           </div>
-          <div class="contact__shade" aria-hidden="true"></div>
         </div>
 
         <div class="container contact__inner">
@@ -1016,12 +1061,12 @@
           <h3 class="way__title" id="way-title" data-reveal>Kako do nas</h3>
           <div class="way__row" role="group" aria-labelledby="way-title">
             <figure class="way__item">
-              <div class="photo way__photo way__photo--tabla" data-photo-reveal>
-                <span class="img-wrap" style="--lqip: url(images/lqip/zgrada-tabla.webp)">
-                  <img src="images/zgrada-tabla.webp" width="1000" height="1282" loading="lazy" decoding="async" alt="Table ordinacije IN-MEDICAL na stubu ispred zgrade">
+              <div class="photo way__photo way__photo--izlog" data-photo-reveal>
+                <span class="img-wrap" style="--lqip: url(images/lqip/izlog-m.webp)">
+                  <img src="images/galerija/izlog-m.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Ulazna vrata i stakleni izlog sa znakom i natpisom IN-MEDICAL">
                 </span>
               </div>
-              <figcaption>Tabla ispred zgrade, Dušana Jerkovića 3</figcaption>
+              <figcaption>Izlog ordinacije, ulazna vrata su levo</figcaption>
             </figure>
             <figure class="way__item">
               <div class="photo way__photo way__photo--hodnik" data-photo-reveal>
@@ -1038,7 +1083,7 @@
   </main>
 
   <!-- 12. FOOTER -->
-  <footer class="footer on-dark" data-dark>
+  <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__left">
@@ -1054,8 +1099,9 @@
             <li><a href="#usluge">Usluge</a></li>
             <li><a href="#o-nama">O nama</a></li>
             <li><a href="#tim">Tim</a></li>
-            <li><a href="galerija.html">Galerija</a></li>
+            <li><a href="galerija.html" data-section="galerija">Galerija</a></li>
             <!-- Deca: privremeno sakriveno <li><a href="#deca">Deca</a></li> -->
+            <li><a href="#recenzije">Recenzije</a></li>
             <li><a href="#pitanja">Pitanja</a></li>
             <li><a href="#kontakt">Kontakt</a></li>
           </ul>
