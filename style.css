@@ -8,6 +8,7 @@
   --tint-1: #EAF7FD;
   --tint-2: #D3EFFB;     /* "Šta vas boli?" i footer */
   --text: #12263F;       /* pasusi; naslovi i imena su u --accent */
+  --text-soft: rgba(18, 38, 63, 0.75);  /* sporedni tekst: polja, napomena ispod forme, podaci firme */
 
   /* Paleta plavo do cijan. Boje se menjaju samo ovde (i u images/kaducej.svg, to je ikonica u kartici pregledača). */
   --accent: #0460D9;        /* dugmad, linkovi, naslovi. Bela na njoj: 5,7 : 1 */
@@ -1234,7 +1235,7 @@ p { max-width: 65ch; }
 }
 .field textarea { min-height: 132px; resize: vertical; }
 .field input::placeholder,
-.field textarea::placeholder { color: rgba(18, 38, 63, 0.75); opacity: 1; }
+.field textarea::placeholder { color: var(--text-soft); opacity: 1; }
 .field input:hover,
 .field textarea:hover { border-color: var(--accent); }
 .field input:focus-visible,
@@ -1251,6 +1252,11 @@ p { max-width: 65ch; }
 .field__error[hidden] { display: none; }
 
 .form__actions { display: flex; }
+.form .btn:disabled { justify-content: space-between; opacity: 0.75; cursor: default; }
+.form__note { max-width: 56ch; font-size: 15px; line-height: 1.45; color: var(--text-soft); text-wrap: pretty; }
+/* Poslata poruka: ostaje samo potvrda. --form-h čuva visinu, da fotografija pored forme ne skoči. */
+.form.is-sent { min-height: var(--form-h, 0); align-content: start; }
+.form.is-sent > :not(.form__status) { display: none; }
 
 .form__status {
   display: flex;
@@ -1261,7 +1267,8 @@ p { max-width: 65ch; }
   border-radius: 12px;
   background: #fff;
 }
-.form__status:empty { display: none; }
+.form__status:focus { outline: none; }
+.form__status:empty { position: absolute; padding: 0; border: 0; } /* prazna ne zauzima mesto, a čitač ekrana je i dalje prati */
 .form__status svg {
   width: 22px; height: 22px;
   flex: none;
@@ -1385,6 +1392,15 @@ p { max-width: 65ch; }
   padding: 16px 0 20px;
   border-top: 1px solid var(--line);
   font-size: 16px;
+}
+/* Podaci firme */
+.footer__firm {
+  max-width: none;
+  margin-top: -14px;
+  padding-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-soft);
 }
 
 /* =========================================================
@@ -1836,6 +1852,7 @@ p { max-width: 65ch; }
   .contact__media { --pos: 50% 90%; }
   .contact__left { max-width: none; }
   .form__row { grid-template-columns: minmax(0, 1fr); }
+  .form.is-sent { min-height: 0; } /* fotografija je iznad forme, visina se ne čuva */
   .contact__bottom { gap: 16px; padding-bottom: 64px; }
   .contact__info li { font-size: 18px; }
   .contact__map { height: 300px; }

@@ -969,7 +969,8 @@
   }
 
   /* -------------------------------------------------------
-     8. Forma (demo, ništa ne šalje)
+     8. Forma: šalje poruku na mejl ordinacije preko web3forms.com.
+        Bez JavaScripta je šalje sam pregledač, a potvrda je na njihovoj stranici.
      ------------------------------------------------------- */
   var form = $('[data-form]');
   if (form) {
@@ -993,21 +994,75 @@
       });
     });
 
+    var sendBtn = $('button[type="submit"]', form);
+    var sending = false;
+    form.noValidate = true; // greške ispisuje ova skripta; bez nje proverava pregledač
+
+    // Dok slanje traje, dugme je isključeno i na njemu piše Šaljem...
+    var setSending = function (on) {
+      var text = $('.btn__text', sendBtn);
+      var sr = $('.sr-only', sendBtn);
+      sending = on;
+      sendBtn.style.minWidth = on ? sendBtn.offsetWidth + 'px' : '';
+      sendBtn.disabled = on;
+      text.style.display = on ? 'none' : '';
+      if (on) {
+        sendBtn.dataset.text = sr.textContent;
+        sr.textContent = '';
+        sr.insertAdjacentHTML('beforebegin', '<span class="btn__label">Šaljem...</span>');
+      } else {
+        $('.btn__label', sendBtn).remove();
+        sr.textContent = sendBtn.dataset.text;
+        if (!sendBtn.matches(':hover')) sendBtn.dispatchEvent(new Event('mouseleave')); // isključeno dugme ne javlja da je miš otišao
+      }
+    };
+
+    var showStatus = function (html) {
+      status.innerHTML = INFO + '<span>' + html + '</span>';
+      if (canAnimate) gsap.fromTo(status, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', clearProps: 'opacity,transform' });
+      var r = status.getBoundingClientRect();
+      if (r.top < 110 || r.bottom > window.innerHeight) status.scrollIntoView({ block: 'center' });
+    };
+
+    var showSent = function () {
+      form.style.setProperty('--form-h', form.offsetHeight + 'px');
+      form.classList.add('is-sent');
+      form.reset();
+      showStatus('Hvala, poruka je poslata. Javićemo vam se.');
+      status.tabIndex = -1;
+      status.focus({ preventScroll: true }); // dugme je sakriveno, pa fokus prelazi na potvrdu
+    };
+
+    var showFailed = function () {
+      showStatus('Poruka nije poslata. Pozovite nas na ' + PHONE_LINK + '.');
+      if (document.activeElement === document.body) sendBtn.focus({ preventScroll: true }); // isključeno dugme je izgubilo fokus
+    };
+
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
+      if (sending) { e.preventDefault(); return; }
       var nameOk = fields.ime.input.value.trim().length >= 2;
       var telOk = fields.tel.input.value.replace(/\D/g, '').length >= 6;
       setError(fields.ime, !nameOk);
       setError(fields.tel, !telOk);
+      status.innerHTML = '';
 
       if (!nameOk || !telOk) {
-        status.innerHTML = '';
+        e.preventDefault();
         (nameOk ? fields.tel.input : fields.ime.input).focus();
         return;
       }
+      if (!window.fetch || !window.FormData) return; // stari pregledač: obična POST forma
 
-      status.innerHTML = INFO + '<span>Forma je za sada demo i poruka nije poslata. Za termin pozovite ' + PHONE_LINK + '.</span>';
-      if (canAnimate) gsap.fromTo(status, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+      e.preventDefault();
+      var data = new FormData(form);
+      setSending(true);
+      fetch(form.getAttribute('action'), { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { return !!d && d.success === true; }, function () { return false; })
+        .then(function (ok) {
+          setSending(false);
+          if (ok) showSent(); else showFailed();
+        });
     });
   }
 

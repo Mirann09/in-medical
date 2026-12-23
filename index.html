@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="format-detection" content="telephone=no">
   <title>IN-MEDICAL | Fizikalna medicina i rehabilitacija, Inđija</title>
   <meta name="description" content="Privatna ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji. Pregledi fizijatra i reumatologa. Telefon 064 005 0887.">
   <meta name="theme-color" content="#FFFFFF">
@@ -1011,7 +1012,11 @@
               <p class="lead">Popunite formu ili pozovite ordinaciju.</p>
             </div>
 
-            <form class="form" novalidate data-form data-reveal>
+            <form class="form" action="https://api.web3forms.com/submit" method="POST" data-form data-reveal>
+              <input type="hidden" name="access_key" value="7040f2d2-c459-4be9-8259-22b7a9adaf64">
+              <input type="hidden" name="subject" value="Nova poruka sa sajta IN-MEDICAL">
+              <input type="hidden" name="from_name" value="Sajt IN-MEDICAL">
+              <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" style="display:none">
               <div class="form__row">
                 <div class="field">
                   <label for="f-ime">Ime</label>
@@ -1035,6 +1040,7 @@
                 </button>
               </div>
               <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+              <p class="form__note">Ime i broj telefona koristimo samo da vam se javimo. Molimo vas da preko ove forme ne šaljete podatke o bolesti.</p>
             </form>
           </div>
         </div>
@@ -1133,6 +1139,7 @@
       </div>
 
       <p class="footer__bottom">© IN-MEDICAL <span data-year>2026</span></p>
+      <p class="footer__firm">Vesna Novaković PR IN-MEDICAL, Dušana Jerkovića 3, 22320 Inđija. PIB 108461252, matični broj 63468215.</p>
     </div>
   </footer>
 
