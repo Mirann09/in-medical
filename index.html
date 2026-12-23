@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
-  <title>IN-MEDICAL | Fizikalna medicina i rehabilitacija, Inđija</title>
-  <meta name="description" content="Privatna ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji. Pregledi fizijatra i reumatologa. Telefon 064 005 0887.">
+  <title>Fizijatar u Inđiji | IN-MEDICAL fizikalna medicina</title>
+  <meta name="description" content="Privatna ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji. Pregledi fizijatra i reumatologa, fizikalna terapija. Telefon 064 005 0887.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sr_RS">
   <meta property="og:site_name" content="IN-MEDICAL">
-  <meta property="og:title" content="IN-MEDICAL | Fizikalna medicina i rehabilitacija, Inđija">
-  <meta property="og:description" content="Privatna specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji.">
+  <meta property="og:title" content="Fizijatar u Inđiji | IN-MEDICAL fizikalna medicina">
+  <meta property="og:description" content="Privatna ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji. Pregledi fizijatra i reumatologa, fizikalna terapija. Telefon 064 005 0887.">
   <meta property="og:url" content="https://inmedical.rs/">
   <meta property="og:image" content="https://inmedical.rs/images/ordinacija-cekaonica-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fizijatar u Inđiji | IN-MEDICAL fizikalna medicina">
+  <meta name="twitter:description" content="Privatna ordinacija za fizikalnu medicinu i rehabilitaciju u Inđiji. Pregledi fizijatra i reumatologa, fizikalna terapija. Telefon 064 005 0887.">
+  <meta name="twitter:image" content="https://inmedical.rs/images/ordinacija-cekaonica-og.jpg">
   <!-- Glavna adresa sajta. Ista stoji i u scripts/build-usluge.js (SITE). -->
   <link rel="canonical" href="https://inmedical.rs/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -24,12 +28,19 @@
   <link rel="preload" as="image" href="images/hero-cekaonica-puna.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
   <link rel="preload" as="image" href="images/hero-cekaonica-telefon.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
 
+  <!-- Spisak usluga (availableService) upisuje scripts/build-usluge.js iz data/usluge.json. Ne menjati ga ručno. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
+    "@id": "https://inmedical.rs/#clinic",
     "name": "IN-MEDICAL",
+    "url": "https://inmedical.rs/",
     "description": "Specijalistička ordinacija za fizikalnu medicinu i rehabilitaciju",
+    "image": "https://inmedical.rs/images/ordinacija-cekaonica-og.jpg",
+    "logo": "https://inmedical.rs/favicon-512.png",
+    "medicalSpecialty": ["Musculoskeletal", "Physiotherapy", "Rheumatologic"],
+    "areaServed": { "@type": "City", "name": "Inđija" },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Dušana Jerkovića 3, lokal 4",
@@ -44,7 +55,18 @@
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       "opens": "08:00",
       "closes": "19:00"
-    }
+    },
+    "availableService": [
+      { "@type": "MedicalProcedure", "name": "Pregled fizijatra" },
+      { "@type": "MedicalProcedure", "name": "Pregled reumatologa" },
+      { "@type": "MedicalProcedure", "name": "Fizijatrijski pregled dece pred upis u 1. razred" },
+      { "@type": "MedicalProcedure", "name": "Sistematski fizijatrijski pregled" },
+      { "@type": "MedicalTherapy", "name": "Fizikalna terapija" },
+      { "@type": "MedicalTherapy", "name": "Kineziterapija" },
+      { "@type": "MedicalTherapy", "name": "Terapijske i relax masaže" },
+      { "@type": "MedicalTherapy", "name": "Manuelna limfna drenaža ruku i nogu" },
+      { "@type": "MedicalTherapy", "name": "Injekcije i mezoterapija" }
+    ]
   }
   </script>
 
